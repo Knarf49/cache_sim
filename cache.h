@@ -80,7 +80,7 @@ public:
     {
         uint32_t tag = address >> 12;
         uint8_t setIdx = (address >> 6) & 0x3F; // shift right 6 แล้วเอาแค่ 6 ตัวหลัง
-        uint8_t byteOffset = address & 0x3F;
+        // uint8_t byteOffset = address & 0x3F;
 
         CacheLine *line = Sets[setIdx].find(tag); // หา line จาก setIdx
 
@@ -89,8 +89,20 @@ public:
             return line->getData();
         }
         // cache miss
-        int victim = rd.getRandom(4); // random victim idx
-        CacheLine &victim_line = Sets[setIdx].getLine(victim);
+        int victimIdx = -1;
+        for (int i = 0; i < NUM_WAYS; i++)
+        {
+            if (!Sets[setIdx].getLine(i).isValid())
+            {
+                victimIdx = i;
+                break;
+            }
+        }
+        if (victimIdx == -1)
+        {
+            victimIdx = rd.getRandom(NUM_WAYS); // random victim idx if there's no empty cache
+        }
+        CacheLine &victim_line = Sets[setIdx].getLine(victimIdx);
         victim_line.setDirty(false);
         victim_line.setTag(tag);
         uint64_t fetchedData = ram.readFromMemory(address);
@@ -102,12 +114,24 @@ public:
     void write(uint32_t address, uint64_t data)
     {
         // address contain tag, setIndex, byteOffset
-        int victim = rd.getRandom(4); // random victim idx
-
         uint32_t tag = address >> 12;
         uint8_t setIdx = (address >> 6) & 0x3F; // shift right 6 แล้วเอาแค่ 6 ตัวหลัง
-        uint8_t byteOffset = address & 0x3F;
 
+        // isValid เป็นตัวบอกว่าใน cache มี data อยู่มั้ย
+        // อย่าลืมเลือกเฉพาะตัวใน cache ที่ว่างมา random (isValid = False) !!!
+        int victimIdx = -1;
+        for (int i = 0; i < NUM_WAYS; i++)
+        {
+            if (!Sets[setIdx].getLine(i).isValid())
+            {
+                victimIdx = i;
+                break;
+            }
+        }
+        if (victimIdx == -1)
+        {
+            victimIdx = rd.getRandom(NUM_WAYS); // random victim idx if there's no empty cache
+        }
         CacheLine *line = Sets[setIdx].find(tag);
         if (line)
         {
@@ -115,7 +139,7 @@ public:
             line->setData(data);
             return;
         }
-        CacheLine &victim_line = Sets[setIdx].getLine(victim);
+        CacheLine &victim_line = Sets[setIdx].getLine(victimIdx);
         if (victim_line.isValid() && victim_line.isDirty())
         {
             //  oldAddress = victim_tag + setIdx + byteOffset
