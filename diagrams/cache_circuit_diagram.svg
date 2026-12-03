@@ -1,0 +1,622 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg viewBox="0 0 1440 968" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="cache-circuit-title cache-circuit-desc">
+        <title id="cache-circuit-title">64-Set 4-Way Set-Associative Cache Circuit</title>
+        <desc id="cache-circuit-desc">Hardware circuit diagram of cache_top showing 32-bit address slicing, four parallel cache ways with BRAM tag and data banks, 20-bit hit detection and way encoding, empty-way priority and Galois LFSR victim selection, dirty write-back to 65,536 by 64-bit main memory, 10-state FSM controller, performance counters, and Spartan-7 xc7s100 resource summary.</desc>
+        <defs>
+          <style>@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500;600&amp;family=Noto+Serif:ital@0;1&amp;family=Noto+Sans+KR:wght@400;500;600&amp;family=Noto+Serif+KR:wght@400&amp;family=Noto+Sans+TC:wght@400;500;600&amp;family=Noto+Serif+TC:wght@400&amp;display=swap');</style>
+          <marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+            <polygon points="0 0, 8 3, 0 6" fill="#4f5d75"/>
+          </marker>
+          <marker id="arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+            <polygon points="0 0, 8 3, 0 6" fill="#eb6c36"/>
+          </marker>
+          <marker id="arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+            <polygon points="0 0, 8 3, 0 6" fill="#2e5aa8"/>
+          </marker>
+        </defs>
+
+        <!-- Clean paper ground -->
+        <rect width="100%" height="100%" fill="#f5f5f5"/>
+
+        <!-- ===============================================================
+             ZONES (z-order 1: behind arrows and nodes)
+             =============================================================== -->
+        <!-- Zone 1: Host Inputs & FSM Control -->
+        <rect x="40" y="48" width="192" height="768" rx="8"
+              fill="#2d3142" fill-opacity="0.02" stroke="#2d3142" stroke-opacity="0.10" stroke-width="0.8"/>
+        <rect x="52" y="52" width="128" height="12" rx="2" fill="#f5f5f5"/>
+        <text x="116" y="61" fill="#2d3142" fill-opacity="0.45" font-size="7"
+              font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.14em">HOST &amp; FSM CONTROL</text>
+
+        <!-- Zone 2: Address Decode, 4-Way Cache Array, Replacement & Main Memory -->
+        <rect x="264" y="48" width="864" height="768" rx="8"
+              fill="#2d3142" fill-opacity="0.02" stroke="#2d3142" stroke-opacity="0.10" stroke-width="0.8"/>
+        <rect x="276" y="52" width="276" height="12" rx="2" fill="#f5f5f5"/>
+        <text x="414" y="61" fill="#2d3142" fill-opacity="0.45" font-size="7"
+              font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.14em">DECODE, 4-WAY ARRAY, REPLACEMENT &amp; MEMORY</text>
+
+        <!-- Zone 3: Read Output & Performance Stats -->
+        <rect x="1156" y="48" width="244" height="768" rx="8"
+              fill="#2d3142" fill-opacity="0.02" stroke="#2d3142" stroke-opacity="0.10" stroke-width="0.8"/>
+        <rect x="1168" y="52" width="144" height="12" rx="2" fill="#f5f5f5"/>
+        <text x="1240" y="61" fill="#2d3142" fill-opacity="0.45" font-size="7"
+              font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.14em">READ OUTPUT &amp; STATS</text>
+
+        <!-- ===============================================================
+             CONNECTORS & BUSES (z-order 2: drawn before node boxes)
+             =============================================================== -->
+
+        <!-- 1. Host Inputs -> Address Bit-Slicer: address[31:0] -->
+        <line x1="212" y1="184" x2="284" y2="184" stroke="#2e5aa8" stroke-width="1.2" marker-end="url(#arrow-link)"/>
+
+        <!-- 2. Address Bit-Slicer -> Hit Detection: Tag[31:12] (20b) -->
+        <path d="M 376,116 V 92 Q 376,84 384,84 H 1004 Q 1012,84 1012,92 V 104"
+              fill="none" stroke="#eb6c36" stroke-width="1.2" marker-end="url(#arrow-accent)"/>
+
+        <!-- 3. Address Bit-Slicer -> Set Index Spine -> Way 0..3 & WB Addr MUX -->
+        <line x1="468" y1="200" x2="520" y2="200" stroke="#4f5d75" stroke-width="1.2"/>
+        <circle cx="520" cy="200" r="2.5" fill="#4f5d75"/>
+        <line x1="520" y1="148" x2="520" y2="376" stroke="#4f5d75" stroke-width="1.2"/>
+        <!-- 4 spurs into Way 0..3 -->
+        <line x1="520" y1="148" x2="556" y2="148" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+        <line x1="520" y1="224" x2="556" y2="224" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+        <line x1="520" y1="300" x2="556" y2="300" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+        <line x1="520" y1="376" x2="556" y2="376" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+        <circle cx="520" cy="224" r="2.5" fill="#4f5d75"/>
+        <circle cx="520" cy="300" r="2.5" fill="#4f5d75"/>
+        <circle cx="520" cy="376" r="2.5" fill="#4f5d75"/>
+        <!-- Set Index[5:0] continuation down to WB Addr Reconstructor (hops y=428, 456, 488 curving left) -->
+        <path d="M 520,376 V 420 a 8,8 0 0,1 0,16 V 448 a 8,8 0 0,1 0,16 V 480 a 8,8 0 0,1 0,16 V 508 Q 520,516 512,516 H 496 Q 488,516 488,524 V 556 Q 488,564 480,564 H 468"
+              fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+
+        <!-- 4. Address Bit-Slicer -> WB & Mem Addr MUX: mem_idx[21:6] (hops y=428, 456, 488) -->
+        <path d="M 376,256 V 420 a 8,8 0 0,0 0,16 V 448 a 8,8 0 0,0 0,16 V 480 a 8,8 0 0,0 0,16 V 540"
+              fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+
+        <!-- 5. Host Inputs -> Write/Fill Bus: write_data[63:0] -->
+        <path d="M 212,304 H 240 Q 248,304 248,312 V 420 Q 248,428 256,428 H 536"
+              fill="none" stroke="#2e5aa8" stroke-width="1.2"/>
+        <!-- Tag write-allocate input to Write/Fill spine (hops x=520) -->
+        <path d="M 468,168 H 512 a 8,8 0 0,1 16,0 H 536"
+              fill="none" stroke="#4f5d75" stroke-width="1.2"/>
+        <!-- Write/Fill vertical spine x=536 (hops Set Index spurs at y=224, 300, 376) -->
+        <path d="M 536,456 V 384 a 8,8 0 0,1 0,-16 V 308 a 8,8 0 0,1 0,-16 V 232 a 8,8 0 0,1 0,-16 V 168"
+              fill="none" stroke="#2e5aa8" stroke-width="1.2"/>
+        <circle cx="536" cy="456" r="2.5" fill="#2e5aa8"/>
+        <circle cx="536" cy="428" r="2.5" fill="#2e5aa8"/>
+        <circle cx="536" cy="168" r="2.5" fill="#2e5aa8"/>
+        <circle cx="536" cy="244" r="2.5" fill="#2e5aa8"/>
+        <circle cx="536" cy="320" r="2.5" fill="#2e5aa8"/>
+        <circle cx="536" cy="396" r="2.5" fill="#2e5aa8"/>
+        <line x1="536" y1="168" x2="556" y2="168" stroke="#2e5aa8" stroke-width="1.2" marker-end="url(#arrow-link)"/>
+        <line x1="536" y1="244" x2="556" y2="244" stroke="#2e5aa8" stroke-width="1.2" marker-end="url(#arrow-link)"/>
+        <line x1="536" y1="320" x2="556" y2="320" stroke="#2e5aa8" stroke-width="1.2" marker-end="url(#arrow-link)"/>
+        <line x1="536" y1="396" x2="556" y2="396" stroke="#2e5aa8" stroke-width="1.2" marker-end="url(#arrow-link)"/>
+
+        <!-- 6. Way 0..3 -> Hit Detection & Encoder: 4x Valid & Tag[19:0] -->
+        <line x1="844" y1="148" x2="916" y2="148" stroke="#eb6c36" stroke-width="1.2" marker-end="url(#arrow-accent)"/>
+        <line x1="844" y1="224" x2="916" y2="224" stroke="#eb6c36" stroke-width="1.2" marker-end="url(#arrow-accent)"/>
+        <line x1="844" y1="300" x2="916" y2="300" stroke="#eb6c36" stroke-width="1.2" marker-end="url(#arrow-accent)"/>
+        <line x1="844" y1="376" x2="916" y2="376" stroke="#eb6c36" stroke-width="1.2" marker-end="url(#arrow-accent)"/>
+
+        <!-- 7. Way 0..3 -> Data/Metadata Collector Spine (x=864, hops y=224, 300, 376) -->
+        <line x1="844" y1="168" x2="864" y2="168" stroke="#4f5d75" stroke-width="1.2"/>
+        <line x1="844" y1="244" x2="864" y2="244" stroke="#4f5d75" stroke-width="1.2"/>
+        <line x1="844" y1="320" x2="864" y2="320" stroke="#4f5d75" stroke-width="1.2"/>
+        <line x1="844" y1="396" x2="864" y2="396" stroke="#4f5d75" stroke-width="1.2"/>
+        <circle cx="864" cy="244" r="2.5" fill="#4f5d75"/>
+        <circle cx="864" cy="320" r="2.5" fill="#4f5d75"/>
+        <circle cx="864" cy="396" r="2.5" fill="#4f5d75"/>
+        <path d="M 864,168 V 216 a 8,8 0 0,1 0,16 V 292 a 8,8 0 0,1 0,16 V 368 a 8,8 0 0,1 0,16 V 456"
+              fill="none" stroke="#4f5d75" stroke-width="1.2"/>
+        <circle cx="864" cy="456" r="2.5" fill="#4f5d75"/>
+        <circle cx="680" cy="456" r="2.5" fill="#4f5d75"/>
+        <circle cx="992" cy="456" r="2.5" fill="#4f5d75"/>
+        <!-- Collector -> Read Data 4:1 MUX -->
+        <path d="M 864,456 H 1132 Q 1140,456 1140,448 V 204 Q 1140,196 1148,196 H 1176"
+              fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+        <!-- Collector -> Victim Way 4:1 MUXes -->
+        <path d="M 864,456 H 688 Q 680,456 680,464 V 540"
+              fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+        <!-- Collector -> Empty-Way Priority Enc -->
+        <path d="M 864,456 H 984 Q 992,456 992,464 V 540"
+              fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+
+        <!-- 8. Hit Detection -> Read Data 4:1 MUX: hit_way[1:0] -->
+        <line x1="1108" y1="156" x2="1176" y2="156" stroke="#eb6c36" stroke-width="1.2" marker-end="url(#arrow-accent)"/>
+
+        <!-- 9. Hit Detection -> FSM Controller & Stats Counters: hit / miss (hops y=456) -->
+        <path d="M 1048,412 V 448 a 8,8 0 0,0 0,16 V 488"
+              fill="none" stroke="#eb6c36" stroke-width="1.2"/>
+        <circle cx="1048" cy="488" r="2.5" fill="#eb6c36"/>
+        <path d="M 1048,488 H 240 Q 232,488 232,496 V 560 Q 232,568 224,568 H 212"
+              fill="none" stroke="#eb6c36" stroke-width="1.2" stroke-dasharray="4,3" marker-end="url(#arrow-accent)"/>
+        <path d="M 1048,488 H 1132 Q 1140,488 1140,496 V 672 Q 1140,680 1148,680 H 1176"
+              fill="none" stroke="#eb6c36" stroke-width="1.2" stroke-dasharray="4,3" marker-end="url(#arrow-accent)"/>
+
+        <!-- 10. Read Data 4:1 MUX -> Host Outputs: read_data[63:0] -->
+        <line x1="1278" y1="232" x2="1278" y2="344" stroke="#2e5aa8" stroke-width="1.2" marker-end="url(#arrow-link)"/>
+
+        <!-- 11. Stats Counters -> Host Outputs: access_count & hit_count[31:0] -->
+        <line x1="1278" y1="640" x2="1278" y2="516" stroke="#2e5aa8" stroke-width="1.2" marker-end="url(#arrow-link)"/>
+
+        <!-- 12. Host Inputs -> FSM Controller: is_write & reset_stats / clk, rst -->
+        <line x1="92" y1="412" x2="92" y2="540" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+        <line x1="168" y1="412" x2="168" y2="540" stroke="#4f5d75" stroke-width="1" stroke-dasharray="4,3" marker-end="url(#arrow)"/>
+
+        <!-- 13. Empty-Way Priority Enc -> Victim Select 2:1 MUX: empty_way -->
+        <path d="M 932,648 V 664 Q 932,672 924,672 H 752 Q 744,672 744,680 V 696"
+              fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+
+        <!-- 14. 32-bit Galois LFSR -> Victim Select 2:1 MUX: lfsr[1:0] -->
+        <line x1="876" y1="748" x2="808" y2="748" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+
+        <!-- 15. Victim Select 2:1 MUX -> Victim Way 4:1 MUXes: victim_way[1:0] -->
+        <line x1="680" y1="696" x2="680" y2="648" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+
+        <!-- 16. Victim Way 4:1 MUXes -> WB Addr & Mem Addr MUX: victim_tag[9:0] -->
+        <line x1="556" y1="592" x2="468" y2="592" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+
+        <!-- 17. Victim Way 4:1 MUXes -> Main Memory: victim_data[63:0] (write-back) -->
+        <path d="M 556,624 H 508 Q 500,624 500,632 V 740 Q 500,748 492,748 H 468"
+              fill="none" stroke="#eb6c36" stroke-width="1.2" marker-end="url(#arrow-accent)"/>
+
+        <!-- 18. WB Addr & Mem Addr MUX -> Main Memory: mem_addr[15:0] -->
+        <line x1="376" y1="648" x2="376" y2="696" stroke="#2e5aa8" stroke-width="1.2" marker-end="url(#arrow-link)"/>
+
+        <!-- 19. Main Memory -> Write/Fill Spine: fetched_data[63:0] (allocate fill) -->
+        <path d="M 284,748 H 276 Q 268,748 268,740 V 464 Q 268,456 276,456 H 536"
+              fill="none" stroke="#2e5aa8" stroke-width="1.2"/>
+
+        <!-- 20. Victim Way 4:1 MUXes -> FSM Controller: dirty_wb (hops x=500, x=376, x=268) -->
+        <path d="M 580,648 V 668 Q 580,676 572,676 H 508 a 8,8 0 0,1 -16,0 H 384 a 8,8 0 0,1 -16,0 H 276 a 8,8 0 0,1 -16,0 H 212"
+              fill="none" stroke="#eb6c36" stroke-width="1" stroke-dasharray="4,3" marker-end="url(#arrow-accent)"/>
+
+        <!-- 21. FSM Controller -> WB Addr & Mem Addr MUX: addr_sel (hops x=268) -->
+        <path d="M 212,608 H 260 a 8,8 0 0,1 16,0 H 284"
+              fill="none" stroke="#eb6c36" stroke-width="1" stroke-dasharray="4,3" marker-end="url(#arrow-accent)"/>
+
+        <!-- 22. FSM Controller -> Main Memory, LFSR & Stats Counters (bottom control bus y=844) -->
+        <path d="M 132,800 V 836 Q 132,844 140,844 H 1270 Q 1278,844 1278,836 V 800"
+              fill="none" stroke="#eb6c36" stroke-width="1" stroke-dasharray="4,3" marker-end="url(#arrow-accent)"/>
+        <circle cx="376" cy="844" r="2.5" fill="#eb6c36"/>
+        <circle cx="992" cy="844" r="2.5" fill="#eb6c36"/>
+        <line x1="376" y1="844" x2="376" y2="800" stroke="#eb6c36" stroke-width="1" stroke-dasharray="4,3" marker-end="url(#arrow-accent)"/>
+        <line x1="992" y1="844" x2="992" y2="800" stroke="#eb6c36" stroke-width="1" stroke-dasharray="4,3" marker-end="url(#arrow-accent)"/>
+
+        <!-- ===============================================================
+             ARROW LABEL MASKS & TEXT (z-order 3: opaque #f5f5f5 mask, 6-10px off stroke)
+             =============================================================== -->
+        <!-- 1. ADDR[31:0] -->
+        <rect x="218" y="164" width="60" height="12" rx="2" fill="#f5f5f5"/>
+        <text x="248" y="173" fill="#2e5aa8" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.06em">ADDR[31:0]</text>
+
+        <!-- 2. TAG[31:12] -->
+        <rect x="656" y="64" width="64" height="12" rx="2" fill="#f5f5f5"/>
+        <text x="688" y="73" fill="#eb6c36" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.06em">TAG[31:12]</text>
+
+        <!-- 3a. SET 6B -->
+        <rect x="474" y="180" width="40" height="12" rx="2" fill="#f5f5f5"/>
+        <text x="494" y="189" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.06em">SET 6B</text>
+
+        <!-- 3b. TAG_WR -->
+        <rect x="472" y="148" width="38" height="12" rx="2" fill="#f5f5f5"/>
+        <text x="491" y="157" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.06em">TAG_WR</text>
+
+        <!-- 3c. SET[5:0] -->
+        <rect x="496" y="532" width="48" height="12" rx="2" fill="#f5f5f5"/>
+        <text x="520" y="541" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.06em">SET[5:0]</text>
+
+        <!-- 4. MEM_IDX[21:6] -->
+        <rect x="384" y="336" width="80" height="12" rx="2" fill="#f5f5f5"/>
+        <text x="424" y="345" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.06em">MEM_IDX[21:6]</text>
+
+        <!-- 5. WDATA[63:0] -->
+        <rect x="276" y="408" width="64" height="12" rx="2" fill="#f5f5f5"/>
+        <text x="308" y="417" fill="#2e5aa8" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.06em">WDATA[63:0]</text>
+
+        <!-- 6. V,TAG[19:0] -->
+        <rect x="848" y="128" width="64" height="12" rx="2" fill="#f5f5f5"/>
+        <text x="880" y="137" fill="#eb6c36" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.06em">V,TAG[19:0]</text>
+
+        <!-- 7a. DATA[0..3] 64B -->
+        <rect x="888" y="436" width="84" height="12" rx="2" fill="#f5f5f5"/>
+        <text x="930" y="445" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.06em">DATA[0..3] 64B</text>
+
+        <!-- 7b. V,D,TAG,DATA -->
+        <rect x="688" y="500" width="76" height="12" rx="2" fill="#f5f5f5"/>
+        <text x="726" y="509" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.06em">V,D,TAG,DATA</text>
+
+        <!-- 7c. VALID[3:0] -->
+        <rect x="1000" y="500" width="64" height="12" rx="2" fill="#f5f5f5"/>
+        <text x="1032" y="509" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.06em">VALID[3:0]</text>
+
+        <!-- 8. HIT_WAY 2B -->
+        <rect x="1112" y="136" width="60" height="12" rx="2" fill="#f5f5f5"/>
+        <text x="1142" y="145" fill="#eb6c36" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.06em">HIT_WAY 2B</text>
+
+        <!-- 9a. HIT / MISS -->
+        <rect x="572" y="468" width="64" height="12" rx="2" fill="#f5f5f5"/>
+        <text x="604" y="477" fill="#eb6c36" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.06em">HIT / MISS</text>
+
+        <!-- 9b. HIT_INC -->
+        <rect x="1068" y="468" width="52" height="12" rx="2" fill="#f5f5f5"/>
+        <text x="1094" y="477" fill="#eb6c36" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.06em">HIT_INC</text>
+
+        <!-- 10. RDATA[63:0] -->
+        <rect x="1286" y="282" width="64" height="12" rx="2" fill="#f5f5f5"/>
+        <text x="1318" y="291" fill="#2e5aa8" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.06em">RDATA[63:0]</text>
+
+        <!-- 11. STATS[31:0] -->
+        <rect x="1286" y="572" width="68" height="12" rx="2" fill="#f5f5f5"/>
+        <text x="1320" y="581" fill="#2e5aa8" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.06em">STATS[31:0]</text>
+
+        <!-- 12a. IS_WRITE -->
+        <rect x="38" y="470" width="46" height="12" rx="2" fill="#f5f5f5"/>
+        <text x="61" y="479" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.06em">IS_WRITE</text>
+
+        <!-- 12b. RST · CLK -->
+        <rect x="176" y="470" width="52" height="12" rx="2" fill="#f5f5f5"/>
+        <text x="202" y="479" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.06em">RST · CLK</text>
+
+        <!-- 13. EMPTY_WAY -->
+        <rect x="808" y="652" width="60" height="12" rx="2" fill="#f5f5f5"/>
+        <text x="838" y="661" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.06em">EMPTY_WAY</text>
+
+        <!-- 14. LFSR[1:0] -->
+        <rect x="814" y="728" width="56" height="12" rx="2" fill="#f5f5f5"/>
+        <text x="842" y="737" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.06em">LFSR[1:0]</text>
+
+        <!-- 15. VICTIM[1:0] -->
+        <rect x="688" y="666" width="64" height="12" rx="2" fill="#f5f5f5"/>
+        <text x="720" y="675" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.06em">VICTIM[1:0]</text>
+
+        <!-- 16. VTAG[9:0] -->
+        <rect x="484" y="572" width="56" height="12" rx="2" fill="#f5f5f5"/>
+        <text x="512" y="581" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.06em">VTAG[9:0]</text>
+
+        <!-- 17. WB_DATA -->
+        <rect x="506" y="704" width="46" height="12" rx="2" fill="#f5f5f5"/>
+        <text x="529" y="713" fill="#eb6c36" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.06em">WB_DATA</text>
+
+        <!-- 18. MADDR[15:0] -->
+        <rect x="384" y="654" width="64" height="12" rx="2" fill="#f5f5f5"/>
+        <text x="416" y="663" fill="#2e5aa8" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.06em">MADDR[15:0]</text>
+
+        <!-- 19. FILL[63:0] -->
+        <rect x="284" y="436" width="60" height="12" rx="2" fill="#f5f5f5"/>
+        <text x="314" y="445" fill="#2e5aa8" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.06em">FILL[63:0]</text>
+
+        <!-- 20. DIRTY_WB -->
+        <rect x="288" y="656" width="56" height="12" rx="2" fill="#f5f5f5"/>
+        <text x="316" y="665" fill="#eb6c36" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.06em">DIRTY_WB</text>
+
+        <!-- 21. ADDR_SEL -->
+        <rect x="216" y="588" width="48" height="12" rx="2" fill="#f5f5f5"/>
+        <text x="240" y="597" fill="#eb6c36" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.06em">ADDR_SEL</text>
+
+        <!-- 22a. MEM_RW -->
+        <rect x="304" y="824" width="44" height="12" rx="2" fill="#f5f5f5"/>
+        <text x="326" y="833" fill="#eb6c36" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.06em">MEM_RW</text>
+
+        <!-- 22b. LFSR_STEP -->
+        <rect x="904" y="824" width="60" height="12" rx="2" fill="#f5f5f5"/>
+        <text x="934" y="833" fill="#eb6c36" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.06em">LFSR_STEP</text>
+
+        <!-- 22c. STAT_CTRL -->
+        <rect x="1188" y="824" width="60" height="12" rx="2" fill="#f5f5f5"/>
+        <text x="1218" y="833" fill="#eb6c36" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.06em">STAT_CTRL</text>
+
+
+        <!-- ===============================================================
+             NODE BOXES (z-order 4: opaque paper mask first, then styled rect)
+             =============================================================== -->
+
+        <!-- ── ZONE 1: Host Bus Inputs ──────────────────────────────────── -->
+        <rect x="52" y="116" width="160" height="296" rx="6" fill="#f5f5f5"/>
+        <rect x="52" y="116" width="160" height="296" rx="6" fill="#4f5d75" fill-opacity="0.10" stroke="#7a8399" stroke-width="1"/>
+        <rect x="60" y="124" width="32" height="12" rx="2" fill="none" stroke="#7a8399" stroke-opacity="0.45" stroke-width="0.8"/>
+        <text x="76" y="133" fill="#7a8399" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">INPUT</text>
+        <text x="132" y="154" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Host Bus Inputs</text>
+
+        <rect x="64" y="168" width="136" height="32" rx="4" fill="#ffffff" stroke="#2d3142" stroke-opacity="0.14" stroke-width="0.8"/>
+        <text x="132" y="187" fill="#2d3142" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">address[31:0]</text>
+
+        <rect x="64" y="208" width="136" height="24" rx="4" fill="#2d3142" fill-opacity="0.03" stroke="#2d3142" stroke-opacity="0.10" stroke-width="0.8"/>
+        <text x="132" y="223" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle">ap_none · 32b addr</text>
+
+        <rect x="64" y="288" width="136" height="32" rx="4" fill="#ffffff" stroke="#2d3142" stroke-opacity="0.14" stroke-width="0.8"/>
+        <text x="132" y="307" fill="#2d3142" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">write_data[63:0]</text>
+
+        <rect x="64" y="332" width="136" height="28" rx="4" fill="#ffffff" stroke="#2d3142" stroke-opacity="0.14" stroke-width="0.8"/>
+        <text x="132" y="349" fill="#2d3142" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">is_write (1b)</text>
+
+        <rect x="64" y="372" width="136" height="28" rx="4" fill="#ffffff" stroke="#2d3142" stroke-opacity="0.14" stroke-width="0.8"/>
+        <text x="132" y="389" fill="#2d3142" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">reset_stats · clk/rst</text>
+
+        <!-- ── ZONE 1: 10-State FSM Controller (FOCAL CORAL #1) ────────── -->
+        <rect x="52" y="540" width="160" height="260" rx="6" fill="#f5f5f5"/>
+        <rect x="52" y="540" width="160" height="260" rx="6" fill="#eb6c36" fill-opacity="0.08" stroke="#eb6c36" stroke-width="1"/>
+        <rect x="60" y="548" width="28" height="12" rx="2" fill="none" stroke="#eb6c36" stroke-opacity="0.50" stroke-width="0.8"/>
+        <text x="74" y="557" fill="#eb6c36" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">CTRL</text>
+        <text x="132" y="580" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">10-State FSM</text>
+        <text x="132" y="596" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">ap_CS_fsm · ap_ctrl_hs</text>
+
+        <rect x="64" y="616" width="136" height="28" rx="4" fill="#ffffff" stroke="#eb6c36" stroke-opacity="0.28" stroke-width="0.8"/>
+        <text x="132" y="633" fill="#2d3142" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">10b one-hot · 1–7 cyc</text>
+
+        <rect x="64" y="656" width="136" height="28" rx="4" fill="#ffffff" stroke="#eb6c36" stroke-opacity="0.28" stroke-width="0.8"/>
+        <text x="132" y="673" fill="#4f5d75" font-size="8.5" font-family="'Geist Mono', monospace" text-anchor="middle">S0–S2: Reset / Lookup</text>
+
+        <rect x="64" y="696" width="136" height="28" rx="4" fill="#ffffff" stroke="#eb6c36" stroke-opacity="0.28" stroke-width="0.8"/>
+        <text x="132" y="713" fill="#4f5d75" font-size="8.5" font-family="'Geist Mono', monospace" text-anchor="middle">S3–S5: Hit / Dirty WB</text>
+
+        <rect x="64" y="736" width="136" height="28" rx="4" fill="#ffffff" stroke="#eb6c36" stroke-opacity="0.28" stroke-width="0.8"/>
+        <text x="132" y="753" fill="#4f5d75" font-size="8.5" font-family="'Geist Mono', monospace" text-anchor="middle">S6–S9: Fill / ap_vld</text>
+
+        <text x="132" y="786" fill="#eb6c36" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.06em">10.0 ns TGT · 7.2 ns EST</text>
+
+        <!-- ── ZONE 2: Address Bit-Slicer ──────────────────────────────── -->
+        <rect x="284" y="116" width="184" height="140" rx="6" fill="#f5f5f5"/>
+        <rect x="284" y="116" width="184" height="140" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <rect x="292" y="124" width="38" height="12" rx="2" fill="none" stroke="#2d3142" stroke-opacity="0.35" stroke-width="0.8"/>
+        <text x="311" y="133" fill="#2d3142" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">SLICE</text>
+        <text x="376" y="152" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Address Bit-Slicer</text>
+
+        <!-- 3-field bit-slice bar inside Address Bit-Slicer -->
+        <rect x="296" y="168" width="68" height="36" rx="4" fill="#eb6c36" fill-opacity="0.08" stroke="#eb6c36" stroke-width="0.8"/>
+        <text x="330" y="183" fill="#2d3142" font-size="8.5" font-weight="600" font-family="'Geist Mono', monospace" text-anchor="middle">Tag 20b</text>
+        <text x="330" y="196" fill="#4f5d75" font-size="7.5" font-family="'Geist Mono', monospace" text-anchor="middle">[31:12]</text>
+
+        <rect x="368" y="168" width="44" height="36" rx="4" fill="#2d3142" fill-opacity="0.05" stroke="#4f5d75" stroke-width="0.8"/>
+        <text x="390" y="183" fill="#2d3142" font-size="8.5" font-weight="600" font-family="'Geist Mono', monospace" text-anchor="middle">Set 6b</text>
+        <text x="390" y="196" fill="#4f5d75" font-size="7.5" font-family="'Geist Mono', monospace" text-anchor="middle">[11:6]</text>
+
+        <rect x="416" y="168" width="40" height="36" rx="4" fill="#2d3142" fill-opacity="0.03" stroke="#2d3142" stroke-opacity="0.25" stroke-width="0.8"/>
+        <text x="436" y="183" fill="#4f5d75" font-size="8" font-weight="600" font-family="'Geist Mono', monospace" text-anchor="middle">Off 6b</text>
+        <text x="436" y="196" fill="#7a8399" font-size="7.5" font-family="'Geist Mono', monospace" text-anchor="middle">[5:0]</text>
+
+        <text x="376" y="226" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">mem_idx = addr[21:6] (16b)</text>
+        <text x="376" y="242" fill="#7a8399" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle">64 sets · 64B line stride</text>
+
+        <!-- ── ZONE 2: 4 Parallel Cache Ways (Way 0..3) ────────────────── -->
+        <!-- Way 0 -->
+        <rect x="556" y="132" width="288" height="52" rx="6" fill="#f5f5f5"/>
+        <rect x="556" y="132" width="288" height="52" rx="6" fill="#2d3142" fill-opacity="0.05" stroke="#4f5d75" stroke-width="1"/>
+        <text x="584" y="162" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Way 0</text>
+        <rect x="612" y="140" width="40" height="36" rx="4" fill="#ffffff" stroke="#4f5d75" stroke-opacity="0.45" stroke-width="0.8"/>
+        <text x="632" y="155" fill="#2d3142" font-size="9" font-weight="600" font-family="'Geist Mono', monospace" text-anchor="middle">V</text>
+        <text x="632" y="168" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle">64×1</text>
+        <rect x="656" y="140" width="40" height="36" rx="4" fill="#ffffff" stroke="#4f5d75" stroke-opacity="0.45" stroke-width="0.8"/>
+        <text x="676" y="155" fill="#2d3142" font-size="9" font-weight="600" font-family="'Geist Mono', monospace" text-anchor="middle">D</text>
+        <text x="676" y="168" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle">64×1</text>
+        <rect x="700" y="140" width="64" height="36" rx="4" fill="#ffffff" stroke="#4f5d75" stroke-opacity="0.45" stroke-width="0.8"/>
+        <text x="732" y="155" fill="#2d3142" font-size="9" font-weight="600" font-family="'Geist Mono', monospace" text-anchor="middle">Tag</text>
+        <text x="732" y="168" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle">64×20</text>
+        <rect x="768" y="140" width="68" height="36" rx="4" fill="#ffffff" stroke="#4f5d75" stroke-opacity="0.45" stroke-width="0.8"/>
+        <text x="802" y="155" fill="#2d3142" font-size="9" font-weight="600" font-family="'Geist Mono', monospace" text-anchor="middle">Data</text>
+        <text x="802" y="168" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle">64×64</text>
+
+        <!-- Way 1 -->
+        <rect x="556" y="208" width="288" height="52" rx="6" fill="#f5f5f5"/>
+        <rect x="556" y="208" width="288" height="52" rx="6" fill="#2d3142" fill-opacity="0.05" stroke="#4f5d75" stroke-width="1"/>
+        <text x="584" y="238" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Way 1</text>
+        <rect x="612" y="216" width="40" height="36" rx="4" fill="#ffffff" stroke="#4f5d75" stroke-opacity="0.45" stroke-width="0.8"/>
+        <text x="632" y="231" fill="#2d3142" font-size="9" font-weight="600" font-family="'Geist Mono', monospace" text-anchor="middle">V</text>
+        <text x="632" y="244" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle">64×1</text>
+        <rect x="656" y="216" width="40" height="36" rx="4" fill="#ffffff" stroke="#4f5d75" stroke-opacity="0.45" stroke-width="0.8"/>
+        <text x="676" y="231" fill="#2d3142" font-size="9" font-weight="600" font-family="'Geist Mono', monospace" text-anchor="middle">D</text>
+        <text x="676" y="244" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle">64×1</text>
+        <rect x="700" y="216" width="64" height="36" rx="4" fill="#ffffff" stroke="#4f5d75" stroke-opacity="0.45" stroke-width="0.8"/>
+        <text x="732" y="231" fill="#2d3142" font-size="9" font-weight="600" font-family="'Geist Mono', monospace" text-anchor="middle">Tag</text>
+        <text x="732" y="244" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle">64×20</text>
+        <rect x="768" y="216" width="68" height="36" rx="4" fill="#ffffff" stroke="#4f5d75" stroke-opacity="0.45" stroke-width="0.8"/>
+        <text x="802" y="231" fill="#2d3142" font-size="9" font-weight="600" font-family="'Geist Mono', monospace" text-anchor="middle">Data</text>
+        <text x="802" y="244" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle">64×64</text>
+
+        <!-- Way 2 -->
+        <rect x="556" y="284" width="288" height="52" rx="6" fill="#f5f5f5"/>
+        <rect x="556" y="284" width="288" height="52" rx="6" fill="#2d3142" fill-opacity="0.05" stroke="#4f5d75" stroke-width="1"/>
+        <text x="584" y="314" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Way 2</text>
+        <rect x="612" y="292" width="40" height="36" rx="4" fill="#ffffff" stroke="#4f5d75" stroke-opacity="0.45" stroke-width="0.8"/>
+        <text x="632" y="307" fill="#2d3142" font-size="9" font-weight="600" font-family="'Geist Mono', monospace" text-anchor="middle">V</text>
+        <text x="632" y="320" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle">64×1</text>
+        <rect x="656" y="292" width="40" height="36" rx="4" fill="#ffffff" stroke="#4f5d75" stroke-opacity="0.45" stroke-width="0.8"/>
+        <text x="676" y="307" fill="#2d3142" font-size="9" font-weight="600" font-family="'Geist Mono', monospace" text-anchor="middle">D</text>
+        <text x="676" y="320" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle">64×1</text>
+        <rect x="700" y="292" width="64" height="36" rx="4" fill="#ffffff" stroke="#4f5d75" stroke-opacity="0.45" stroke-width="0.8"/>
+        <text x="732" y="307" fill="#2d3142" font-size="9" font-weight="600" font-family="'Geist Mono', monospace" text-anchor="middle">Tag</text>
+        <text x="732" y="320" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle">64×20</text>
+        <rect x="768" y="292" width="68" height="36" rx="4" fill="#ffffff" stroke="#4f5d75" stroke-opacity="0.45" stroke-width="0.8"/>
+        <text x="802" y="307" fill="#2d3142" font-size="9" font-weight="600" font-family="'Geist Mono', monospace" text-anchor="middle">Data</text>
+        <text x="802" y="320" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle">64×64</text>
+
+        <!-- Way 3 -->
+        <rect x="556" y="360" width="288" height="52" rx="6" fill="#f5f5f5"/>
+        <rect x="556" y="360" width="288" height="52" rx="6" fill="#2d3142" fill-opacity="0.05" stroke="#4f5d75" stroke-width="1"/>
+        <text x="584" y="390" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Way 3</text>
+        <rect x="612" y="368" width="40" height="36" rx="4" fill="#ffffff" stroke="#4f5d75" stroke-opacity="0.45" stroke-width="0.8"/>
+        <text x="632" y="383" fill="#2d3142" font-size="9" font-weight="600" font-family="'Geist Mono', monospace" text-anchor="middle">V</text>
+        <text x="632" y="396" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle">64×1</text>
+        <rect x="656" y="368" width="40" height="36" rx="4" fill="#ffffff" stroke="#4f5d75" stroke-opacity="0.45" stroke-width="0.8"/>
+        <text x="676" y="383" fill="#2d3142" font-size="9" font-weight="600" font-family="'Geist Mono', monospace" text-anchor="middle">D</text>
+        <text x="676" y="396" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle">64×1</text>
+        <rect x="700" y="368" width="64" height="36" rx="4" fill="#ffffff" stroke="#4f5d75" stroke-opacity="0.45" stroke-width="0.8"/>
+        <text x="732" y="383" fill="#2d3142" font-size="9" font-weight="600" font-family="'Geist Mono', monospace" text-anchor="middle">Tag</text>
+        <text x="732" y="396" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle">64×20</text>
+        <rect x="768" y="368" width="68" height="36" rx="4" fill="#ffffff" stroke="#4f5d75" stroke-opacity="0.45" stroke-width="0.8"/>
+        <text x="802" y="383" fill="#2d3142" font-size="9" font-weight="600" font-family="'Geist Mono', monospace" text-anchor="middle">Data</text>
+        <text x="802" y="396" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle">64×64</text>
+
+        <!-- ── ZONE 2: Hit Detection & Way Encoder (FOCAL CORAL #2) ────── -->
+        <rect x="916" y="104" width="192" height="308" rx="6" fill="#f5f5f5"/>
+        <rect x="916" y="104" width="192" height="308" rx="6" fill="#eb6c36" fill-opacity="0.08" stroke="#eb6c36" stroke-width="1"/>
+        <rect x="924" y="112" width="38" height="12" rx="2" fill="none" stroke="#eb6c36" stroke-opacity="0.50" stroke-width="0.8"/>
+        <text x="943" y="121" fill="#eb6c36" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">MATCH</text>
+        <text x="1032" y="124" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Hit Detection</text>
+
+        <!-- 4 parallel comparators + AND rows aligned with Ways 0..3 -->
+        <rect x="924" y="136" width="96" height="24" rx="4" fill="#ffffff" stroke="#eb6c36" stroke-opacity="0.35" stroke-width="0.8"/>
+        <text x="972" y="151" fill="#2d3142" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle">W0: 20b == &amp; AND</text>
+
+        <rect x="924" y="212" width="96" height="24" rx="4" fill="#ffffff" stroke="#eb6c36" stroke-opacity="0.35" stroke-width="0.8"/>
+        <text x="972" y="227" fill="#2d3142" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle">W1: 20b == &amp; AND</text>
+
+        <rect x="924" y="288" width="96" height="24" rx="4" fill="#ffffff" stroke="#eb6c36" stroke-opacity="0.35" stroke-width="0.8"/>
+        <text x="972" y="303" fill="#2d3142" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle">W2: 20b == &amp; AND</text>
+
+        <rect x="924" y="364" width="96" height="24" rx="4" fill="#ffffff" stroke="#eb6c36" stroke-opacity="0.35" stroke-width="0.8"/>
+        <text x="972" y="379" fill="#2d3142" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle">W3: 20b == &amp; AND</text>
+
+        <!-- Right combine blocks: Hit Way Encoder & 4-in OR -->
+        <rect x="1028" y="136" width="68" height="100" rx="4" fill="#ffffff" stroke="#eb6c36" stroke-opacity="0.45" stroke-width="0.8"/>
+        <text x="1062" y="172" fill="#2d3142" font-size="8.5" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Hit Way</text>
+        <text x="1062" y="186" fill="#2d3142" font-size="8.5" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Encoder</text>
+        <text x="1062" y="206" fill="#eb6c36" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle">[1:0]</text>
+
+        <rect x="1028" y="288" width="68" height="100" rx="4" fill="#ffffff" stroke="#eb6c36" stroke-opacity="0.45" stroke-width="0.8"/>
+        <text x="1062" y="324" fill="#2d3142" font-size="9" font-weight="600" font-family="'Geist Mono', monospace" text-anchor="middle">4-in OR</text>
+        <text x="1062" y="344" fill="#eb6c36" font-size="8.5" font-family="'Geist Mono', monospace" text-anchor="middle">Hit / Miss</text>
+        <text x="1062" y="362" fill="#7a8399" font-size="7.5" font-family="'Geist Mono', monospace" text-anchor="middle">hit_way != -1</text>
+
+        <!-- ── ZONE 2: WB Addr & Mem Addr MUX ─────────────────────────── -->
+        <rect x="284" y="540" width="184" height="108" rx="6" fill="#f5f5f5"/>
+        <rect x="284" y="540" width="184" height="108" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <rect x="292" y="548" width="32" height="12" rx="2" fill="none" stroke="#2d3142" stroke-opacity="0.35" stroke-width="0.8"/>
+        <text x="308" y="557" fill="#2d3142" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">ADDR</text>
+        <text x="376" y="578" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">WB &amp; Mem Addr MUX</text>
+        <text x="376" y="598" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">{victim_tag[9:0], set_idx}</text>
+        <text x="376" y="614" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">3:1 16-bit Addr MUX</text>
+        <text x="376" y="632" fill="#7a8399" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle">evict old_idx vs fetch mem_idx</text>
+
+        <!-- ── ZONE 2: Main Memory ─────────────────────────────────────── -->
+        <rect x="284" y="696" width="184" height="104" rx="6" fill="#f5f5f5"/>
+        <rect x="284" y="696" width="184" height="104" rx="6" fill="#2d3142" fill-opacity="0.03" stroke="#2d3142" stroke-opacity="0.35" stroke-width="1"/>
+        <rect x="292" y="704" width="28" height="12" rx="2" fill="none" stroke="#2d3142" stroke-opacity="0.28" stroke-width="0.8"/>
+        <text x="306" y="713" fill="#4f5d75" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">MEM</text>
+        <text x="376" y="734" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Main Memory</text>
+        <text x="376" y="754" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">65,536 × 64-bit (ap_memory)</text>
+        <text x="376" y="772" fill="#7a8399" font-size="8.5" font-family="'Geist Mono', monospace" text-anchor="middle">4 MB byte-addr space</text>
+        <text x="376" y="788" fill="#7a8399" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle">64-byte block stride</text>
+
+        <!-- ── ZONE 2: Victim Way 4:1 MUXes ────────────────────────────── -->
+        <rect x="556" y="540" width="252" height="108" rx="6" fill="#f5f5f5"/>
+        <rect x="556" y="540" width="252" height="108" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <rect x="564" y="548" width="28" height="12" rx="2" fill="none" stroke="#2d3142" stroke-opacity="0.35" stroke-width="0.8"/>
+        <text x="578" y="557" fill="#2d3142" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">MUX</text>
+        <text x="682" y="578" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Victim Way 4:1 MUXes</text>
+        <text x="682" y="598" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">sparsemux: Tag[9:0] · V · D · Data</text>
+        <text x="682" y="616" fill="#eb6c36" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">AND (Valid &amp; Dirty) -&gt; Evict WB</text>
+        <text x="682" y="634" fill="#7a8399" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle">indexed by victim_way[1:0]</text>
+
+        <!-- ── ZONE 2: Victim Select 2:1 MUX ───────────────────────────── -->
+        <rect x="556" y="696" width="252" height="104" rx="6" fill="#f5f5f5"/>
+        <rect x="556" y="696" width="252" height="104" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <rect x="564" y="704" width="28" height="12" rx="2" fill="none" stroke="#2d3142" stroke-opacity="0.35" stroke-width="0.8"/>
+        <text x="578" y="713" fill="#2d3142" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">MUX</text>
+        <text x="682" y="734" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Victim Select 2:1 MUX</text>
+        <text x="682" y="754" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">empty_way != -1 ? empty : lfsr[1:0]</text>
+        <text x="682" y="772" fill="#2d3142" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">out: victim_way[1:0]</text>
+        <text x="682" y="788" fill="#7a8399" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle">empty-first, then pseudo-random</text>
+
+        <!-- ── ZONE 2: Empty-Way Priority Encoder ──────────────────────── -->
+        <rect x="876" y="540" width="232" height="108" rx="6" fill="#f5f5f5"/>
+        <rect x="876" y="540" width="232" height="108" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <rect x="884" y="548" width="32" height="12" rx="2" fill="none" stroke="#2d3142" stroke-opacity="0.35" stroke-width="0.8"/>
+        <text x="900" y="557" fill="#2d3142" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">PRIO</text>
+        <text x="992" y="578" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Empty-Way Priority Enc</text>
+        <text x="992" y="598" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">inverts Valid[3:0] (~V)</text>
+        <text x="992" y="616" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">lowest invalid slot (0..3)</text>
+        <text x="992" y="634" fill="#7a8399" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle">returns empty_way / -1</text>
+
+        <!-- ── ZONE 2: 32-bit Galois LFSR ──────────────────────────────── -->
+        <rect x="876" y="696" width="232" height="104" rx="6" fill="#f5f5f5"/>
+        <rect x="876" y="696" width="232" height="104" rx="6" fill="#2d3142" fill-opacity="0.05" stroke="#4f5d75" stroke-width="1"/>
+        <rect x="884" y="704" width="32" height="12" rx="2" fill="none" stroke="#4f5d75" stroke-opacity="0.45" stroke-width="0.8"/>
+        <text x="900" y="713" fill="#4f5d75" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">PRNG</text>
+        <text x="992" y="734" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">32-bit Galois LFSR</text>
+        <text x="992" y="754" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">poly: 0x80200003 (32b XOR)</text>
+        <text x="992" y="772" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">seed: 0xACE1 · lfsr_state[1:0]</text>
+        <text x="992" y="788" fill="#7a8399" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle">advances on full-set miss</text>
+
+        <!-- ── ZONE 3: Read Data 4:1 MUX ───────────────────────────────── -->
+        <rect x="1176" y="116" width="204" height="116" rx="6" fill="#f5f5f5"/>
+        <rect x="1176" y="116" width="204" height="116" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <rect x="1184" y="124" width="28" height="12" rx="2" fill="none" stroke="#2d3142" stroke-opacity="0.35" stroke-width="0.8"/>
+        <text x="1198" y="133" fill="#2d3142" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">MUX</text>
+        <text x="1278" y="156" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Read Data 4:1 MUX</text>
+        <text x="1278" y="176" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">64-bit sparsemux (W0..W3)</text>
+        <text x="1278" y="194" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">sel: hit_way[1:0]</text>
+        <text x="1278" y="214" fill="#7a8399" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle">miss bypass · 0 on write</text>
+
+        <!-- ── ZONE 3: Host Bus Outputs ────────────────────────────────── -->
+        <rect x="1176" y="344" width="204" height="172" rx="6" fill="#f5f5f5"/>
+        <rect x="1176" y="344" width="204" height="172" rx="6" fill="#4f5d75" fill-opacity="0.10" stroke="#7a8399" stroke-width="1"/>
+        <rect x="1184" y="352" width="38" height="12" rx="2" fill="none" stroke="#7a8399" stroke-opacity="0.45" stroke-width="0.8"/>
+        <text x="1203" y="361" fill="#7a8399" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">OUTPUT</text>
+        <text x="1278" y="384" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Host Bus Outputs</text>
+
+        <rect x="1192" y="400" width="172" height="28" rx="4" fill="#ffffff" stroke="#2d3142" stroke-opacity="0.14" stroke-width="0.8"/>
+        <text x="1278" y="417" fill="#2d3142" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">read_data[63:0] · ap_vld</text>
+
+        <rect x="1192" y="436" width="172" height="28" rx="4" fill="#ffffff" stroke="#2d3142" stroke-opacity="0.14" stroke-width="0.8"/>
+        <text x="1278" y="453" fill="#2d3142" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">access_count[31:0] · ap_vld</text>
+
+        <rect x="1192" y="472" width="172" height="28" rx="4" fill="#ffffff" stroke="#2d3142" stroke-opacity="0.14" stroke-width="0.8"/>
+        <text x="1278" y="489" fill="#2d3142" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">hit_count[31:0] · ap_vld</text>
+
+        <!-- ── ZONE 3: Stats Counters ──────────────────────────────────── -->
+        <rect x="1176" y="640" width="204" height="160" rx="6" fill="#f5f5f5"/>
+        <rect x="1176" y="640" width="204" height="160" rx="6" fill="#2d3142" fill-opacity="0.05" stroke="#4f5d75" stroke-width="1"/>
+        <rect x="1184" y="648" width="32" height="12" rx="2" fill="none" stroke="#4f5d75" stroke-opacity="0.45" stroke-width="0.8"/>
+        <text x="1200" y="657" fill="#4f5d75" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">STAT</text>
+        <text x="1278" y="680" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Stats Counters</text>
+
+        <rect x="1192" y="696" width="172" height="28" rx="4" fill="#ffffff" stroke="#4f5d75" stroke-opacity="0.35" stroke-width="0.8"/>
+        <text x="1278" y="713" fill="#2d3142" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">stats_accesses[31:0] (+1)</text>
+
+        <rect x="1192" y="732" width="172" height="28" rx="4" fill="#ffffff" stroke="#4f5d75" stroke-opacity="0.35" stroke-width="0.8"/>
+        <text x="1278" y="749" fill="#2d3142" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">stats_hits[31:0] (+1)</text>
+
+        <text x="1278" y="782" fill="#7a8399" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle">sync reset_stats -&gt; 0</text>
+
+
+        <!-- ===============================================================
+             LEGEND STRIP & SPARTAN-7 SYNTHESIS BADGE (bottom strip)
+             =============================================================== -->
+        <line x1="40" y1="868" x2="1400" y2="868" stroke="#2d3142" stroke-opacity="0.10" stroke-width="0.8"/>
+        <text x="40" y="886" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.18em">LEGEND</text>
+
+        <rect x="108" y="878" width="14" height="10" rx="2" fill="#eb6c36" fill-opacity="0.08" stroke="#eb6c36" stroke-width="1"/>
+        <text x="128" y="886" fill="#4f5d75" font-size="8.5" font-family="'Geist', sans-serif">Focal control / lookup</text>
+
+        <rect x="260" y="878" width="14" height="10" rx="2" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <text x="280" y="886" fill="#4f5d75" font-size="8.5" font-family="'Geist', sans-serif">Combinational / MUX</text>
+
+        <rect x="412" y="878" width="14" height="10" rx="2" fill="#2d3142" fill-opacity="0.05" stroke="#4f5d75" stroke-width="1"/>
+        <text x="432" y="886" fill="#4f5d75" font-size="8.5" font-family="'Geist', sans-serif">SRAM / Register state</text>
+
+        <rect x="568" y="878" width="14" height="10" rx="2" fill="#2d3142" fill-opacity="0.03" stroke="#2d3142" stroke-opacity="0.35" stroke-width="1"/>
+        <text x="588" y="886" fill="#4f5d75" font-size="8.5" font-family="'Geist', sans-serif">External memory</text>
+
+        <rect x="700" y="878" width="14" height="10" rx="2" fill="#4f5d75" fill-opacity="0.10" stroke="#7a8399" stroke-width="1"/>
+        <text x="720" y="886" fill="#4f5d75" font-size="8.5" font-family="'Geist', sans-serif">Host I/O</text>
+
+        <line x1="796" y1="883" x2="824" y2="883" stroke="#2e5aa8" stroke-width="1.2" marker-end="url(#arrow-link)"/>
+        <text x="832" y="886" fill="#4f5d75" font-size="8.5" font-family="'Geist', sans-serif">Host / Mem bus</text>
+
+        <line x1="944" y1="883" x2="972" y2="883" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+        <text x="980" y="886" fill="#4f5d75" font-size="8.5" font-family="'Geist', sans-serif">Internal datapath</text>
+
+        <line x1="1096" y1="883" x2="1124" y2="883" stroke="#eb6c36" stroke-width="1.2" marker-end="url(#arrow-accent)"/>
+        <text x="1132" y="886" fill="#4f5d75" font-size="8.5" font-family="'Geist', sans-serif">Hit / WB path</text>
+
+        <line x1="1236" y1="883" x2="1264" y2="883" stroke="#eb6c36" stroke-width="1" stroke-dasharray="4,3" marker-end="url(#arrow-accent)"/>
+        <text x="1272" y="886" fill="#4f5d75" font-size="8.5" font-family="'Geist', sans-serif">FSM control / status</text>
+
+        <!-- Spartan-7 Synthesis Badge Bar -->
+        <line x1="40" y1="904" x2="1400" y2="904" stroke="#2d3142" stroke-opacity="0.10" stroke-width="0.8"/>
+        <rect x="40" y="916" width="1360" height="32" rx="4" fill="#ececec" stroke="#2d3142" stroke-opacity="0.12" stroke-width="0.8"/>
+        <text x="56" y="936" fill="#2d3142" font-size="10" font-weight="600" font-family="'Geist Mono', monospace" letter-spacing="0.06em">SYNTHESIS · SPARTAN-7 xc7s100-fgga676-1</text>
+        <text x="1384" y="936" fill="#4f5d75" font-size="10" font-family="'Geist Mono', monospace" text-anchor="end" letter-spacing="0.04em">12 BRAM_18K (5%)  ·  652 FF  ·  1,066 LUT (1%)  ·  138.5 MHz (7.219 ns est.)  ·  1–7 CYCLES</text>
+      </svg>
