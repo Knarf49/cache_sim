@@ -1,0 +1,113 @@
+--- !Passed
+Pass:            inline
+Name:            AlwaysInline
+DebugLoc:        { File: cache_hls.cpp, Line: 104, Column: 55 }
+Function:        _Z9cache_topbbjyRyRjS0_Py
+Args:            
+  - String:          'Inlining function '''
+  - Callee:          'next_random_way(unsigned int&)'
+    DebugLoc:        { File: cache_hls.cpp, Line: 6, Column: 0 }
+  - String:          ''' into '''
+  - Caller:          'cache_top(bool, bool, unsigned int, unsigned long long, unsigned long long&, unsigned int&, unsigned int&, unsigned long long*)'
+    DebugLoc:        { File: cache_hls.cpp, Line: 26, Column: 0 }
+  - String:          ''''
+...
+--- !Passed
+Pass:            reflow-pragma-loop-unroll
+Name:            PragmaFullyUnroll
+DebugLoc:        { File: cache_hls.cpp, Line: 26, Column: 0 }
+Function:        _Z9cache_topbbjyRyRjS0_Py
+Args:            
+  - String:          'Unrolling loop '''
+  - LoopName:        WAY_SCAN
+  - String:          ''' ('
+  - LoopLoc:         'cache_hls.cpp:72:5'
+  - String:          ') '
+  - String:          'in function '''
+  - String:          cache_top
+  - String:          ''' completely with a factor of '
+  - Factor:          '4'
+...
+--- !Missed
+Pass:            inline
+Name:            NeverInline
+Function:        apatb_cache_top_ir
+Args:            
+  - Callee:          'cache_top(bool, bool, unsigned int, unsigned long long, unsigned long long&, unsigned int&, unsigned int&, unsigned long long*)'
+    DebugLoc:        { File: cache_hls.cpp, Line: 26, Column: 0 }
+  - String:          ' not inlined into '
+  - Caller:          apatb_cache_top_ir
+  - String:          ' because it should never be inlined (cost=never)'
+...
+--- !Passed
+Pass:            reflow-array-partition
+Name:            ArrayXform
+DebugLoc:        { File: cache_hls.cpp, Line: 41, Column: 0 }
+Function:        _Z9cache_topbbjyRyRjS0_Py
+Args:            
+  - String:          'Applying '
+  - String:          array_partition
+  - String:          ' to '''
+  - UOName:          _ZZ9cache_topbbjyRyRjS0_PyE11cache_dirty
+  - String:          ''':'
+  - String:          ' '
+  - Mode:            Complete
+  - String:          ' partitioning'
+  - String:          ' on dimension '
+  - Dim:             '2'
+  - String:          .
+...
+--- !Passed
+Pass:            reflow-array-partition
+Name:            ArrayXform
+DebugLoc:        { File: cache_hls.cpp, Line: 40, Column: 0 }
+Function:        _Z9cache_topbbjyRyRjS0_Py
+Args:            
+  - String:          'Applying '
+  - String:          array_partition
+  - String:          ' to '''
+  - UOName:          _ZZ9cache_topbbjyRyRjS0_PyE11cache_valid
+  - String:          ''':'
+  - String:          ' '
+  - Mode:            Complete
+  - String:          ' partitioning'
+  - String:          ' on dimension '
+  - Dim:             '2'
+  - String:          .
+...
+--- !Passed
+Pass:            reflow-array-partition
+Name:            ArrayXform
+DebugLoc:        { File: cache_hls.cpp, Line: 39, Column: 0 }
+Function:        _Z9cache_topbbjyRyRjS0_Py
+Args:            
+  - String:          'Applying '
+  - String:          array_partition
+  - String:          ' to '''
+  - UOName:          _ZZ9cache_topbbjyRyRjS0_PyE10cache_data
+  - String:          ''':'
+  - String:          ' '
+  - Mode:            Complete
+  - String:          ' partitioning'
+  - String:          ' on dimension '
+  - Dim:             '2'
+  - String:          .
+...
+--- !Passed
+Pass:            reflow-array-partition
+Name:            ArrayXform
+DebugLoc:        { File: cache_hls.cpp, Line: 38, Column: 0 }
+Function:        _Z9cache_topbbjyRyRjS0_Py
+Args:            
+  - String:          'Applying '
+  - String:          array_partition
+  - String:          ' to '''
+  - UOName:          _ZZ9cache_topbbjyRyRjS0_PyE9cache_tag
+  - String:          ''':'
+  - String:          ' '
+  - Mode:            Complete
+  - String:          ' partitioning'
+  - String:          ' on dimension '
+  - Dim:             '2'
+  - String:          .
+...

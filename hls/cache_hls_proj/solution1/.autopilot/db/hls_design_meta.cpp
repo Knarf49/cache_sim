@@ -1,0 +1,25 @@
+#include "hls_design_meta.h"
+const Port_Property HLS_Design_Meta::port_props[]={
+	Port_Property("ap_clk", 1, hls_in, -1, "", "", 1),
+	Port_Property("ap_rst", 1, hls_in, -1, "", "", 1),
+	Port_Property("ap_start", 1, hls_in, -1, "", "", 1),
+	Port_Property("ap_done", 1, hls_out, -1, "", "", 1),
+	Port_Property("ap_idle", 1, hls_out, -1, "", "", 1),
+	Port_Property("ap_ready", 1, hls_out, -1, "", "", 1),
+	Port_Property("is_write", 1, hls_in, 0, "ap_none", "in_data", 1),
+	Port_Property("reset_stats", 1, hls_in, 1, "ap_none", "in_data", 1),
+	Port_Property("address", 32, hls_in, 2, "ap_none", "in_data", 1),
+	Port_Property("write_data", 64, hls_in, 3, "ap_none", "in_data", 1),
+	Port_Property("read_data", 64, hls_out, 4, "ap_vld", "out_data", 1),
+	Port_Property("read_data_ap_vld", 1, hls_out, 4, "ap_vld", "out_vld", 1),
+	Port_Property("access_count", 32, hls_out, 5, "ap_vld", "out_data", 1),
+	Port_Property("access_count_ap_vld", 1, hls_out, 5, "ap_vld", "out_vld", 1),
+	Port_Property("hit_count", 32, hls_out, 6, "ap_vld", "out_data", 1),
+	Port_Property("hit_count_ap_vld", 1, hls_out, 6, "ap_vld", "out_vld", 1),
+	Port_Property("main_mem_address0", 16, hls_out, 7, "ap_memory", "mem_address", 1),
+	Port_Property("main_mem_ce0", 1, hls_out, 7, "ap_memory", "mem_ce", 1),
+	Port_Property("main_mem_we0", 1, hls_out, 7, "ap_memory", "mem_we", 1),
+	Port_Property("main_mem_d0", 64, hls_out, 7, "ap_memory", "mem_din", 1),
+	Port_Property("main_mem_q0", 64, hls_in, 7, "ap_memory", "in_data", 1),
+};
+const char* HLS_Design_Meta::dut_name = "cache_top";

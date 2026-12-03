@@ -1,0 +1,17 @@
+<pragmas>
+<pragma file="cache_hls.cpp" line="7" pragmaType="inline" parentfunction="next_random_way" off="0" region="0" recursive="0"/>
+<pragma file="cache_hls.cpp" line="0" pragmaType="fpga.handshake.mode" parentfunction="cache_top" mode="ap_ctrl_hs" name="ap_ctrl_hs"/>
+<pragma file="cache_hls.cpp" line="74" pragmaType="unroll" parentfunction="cache_top" factor="-1" skip_exit_check="0"/>
+<pragma file="cache_hls.cpp" line="28" pragmaType="interface" parentfunction="cache_top" mode="ap_none" port="is_write" name="" register="0"/>
+<pragma file="cache_hls.cpp" line="29" pragmaType="interface" parentfunction="cache_top" mode="ap_none" port="reset_stats" name="" register="0"/>
+<pragma file="cache_hls.cpp" line="30" pragmaType="interface" parentfunction="cache_top" mode="ap_none" port="address" name="" register="0"/>
+<pragma file="cache_hls.cpp" line="31" pragmaType="interface" parentfunction="cache_top" mode="ap_none" port="write_data" name="" register="0"/>
+<pragma file="cache_hls.cpp" line="32" pragmaType="interface" parentfunction="cache_top" mode="ap_vld" port="read_data" name="" register="0"/>
+<pragma file="cache_hls.cpp" line="33" pragmaType="interface" parentfunction="cache_top" mode="ap_vld" port="access_count" name="" register="0"/>
+<pragma file="cache_hls.cpp" line="34" pragmaType="interface" parentfunction="cache_top" mode="ap_vld" port="hit_count" name="" register="0"/>
+<pragma file="cache_hls.cpp" line="35" pragmaType="interface" parentfunction="cache_top" mode="ap_memory" port="main_mem" storage_type="-1" impl="-1" latency="-1" name="" depth="-1"/>
+<pragma file="cache_hls.cpp" line="42" pragmaType="array_partition" parentfunction="cache_top" dim="2" factor="0" mode="complete" dynamic="0" variable="_ZZ9cache_topbbjyRyRjS0_PyE9cache_tag"/>
+<pragma file="cache_hls.cpp" line="43" pragmaType="array_partition" parentfunction="cache_top" dim="2" factor="0" mode="complete" dynamic="0" variable="_ZZ9cache_topbbjyRyRjS0_PyE10cache_data"/>
+<pragma file="cache_hls.cpp" line="44" pragmaType="array_partition" parentfunction="cache_top" dim="2" factor="0" mode="complete" dynamic="0" variable="_ZZ9cache_topbbjyRyRjS0_PyE11cache_valid"/>
+<pragma file="cache_hls.cpp" line="45" pragmaType="array_partition" parentfunction="cache_top" dim="2" factor="0" mode="complete" dynamic="0" variable="_ZZ9cache_topbbjyRyRjS0_PyE11cache_dirty"/>
+</pragmas>

@@ -1,0 +1,194 @@
+
+
+================================================================
+== Synthesis Summary Report of 'cache_top'
+================================================================
++ General Information: 
+    * Date:           Thu Dec  3 12:13:58 2026
+    * Version:        2025.2 (Build 6295257 on Nov 12 2025)
+    * Project:        cache_hls_proj
+    * Solution:       solution1 (Vivado IP Flow Target)
+    * Product family: spartan7
+    * Target device:  xc7s100-fgga676-1
+    
+
+* Performance & Resource Estimates: 
++-------------+------+---------------+----------+---------+------+----------+---------+--------+------+---------+----+-----------+-----------+-----+
+|   Modules   | Issue|               | Iteration|         | Trip |          |      Latency     |      |         |    |           |           |     |
+|   & Loops   | Type | Violation Type|  Latency | Interval| Count| Pipelined| (cycles)|  (ns)  | Slack|  BRAM   | DSP|     FF    |    LUT    | URAM|
++-------------+------+---------------+----------+---------+------+----------+---------+--------+------+---------+----+-----------+-----------+-----+
+|+ cache_top  |     -|              -|         -|        8|     -|        no|        7|  70.000|  0.08|  12 (5%)|   -|  652 (~0%)|  1066 (1%)|    -|
++-------------+------+---------------+----------+---------+------+----------+---------+--------+------+---------+----+-----------+-----------+-----+
+    Name Prefix: '+' for module, 'o' for loop, '*' for dataflow
+
+
+================================================================
+== HW Interfaces
+================================================================
+* AP_MEMORY
++-------------------+-----------+----------+
+| Port              | Direction | Bitwidth |
++-------------------+-----------+----------+
+| main_mem_address0 | out       | 16       |
+| main_mem_d0       | out       | 64       |
+| main_mem_q0       | in        | 64       |
++-------------------+-----------+----------+
+
+* Other Ports
++--------------+---------+-----------+----------+
+| Port         | Mode    | Direction | Bitwidth |
++--------------+---------+-----------+----------+
+| access_count | ap_vld  | out       | 32       |
+| address      | ap_none | in        | 32       |
+| hit_count    | ap_vld  | out       | 32       |
+| is_write     | ap_none | in        | 1        |
+| read_data    | ap_vld  | out       | 64       |
+| reset_stats  | ap_none | in        | 1        |
+| write_data   | ap_none | in        | 64       |
++--------------+---------+-----------+----------+
+
+* TOP LEVEL CONTROL
++-----------+------------+-----------------------------------+
+| Interface | Type       | Ports                             |
++-----------+------------+-----------------------------------+
+| ap_clk    | clock      | ap_clk                            |
+| ap_rst    | reset      | ap_rst                            |
+| ap_ctrl   | ap_ctrl_hs | ap_done ap_idle ap_ready ap_start |
++-----------+------------+-----------------------------------+
+
+
+================================================================
+== SW I/O Information
+================================================================
+* Top Function Arguments
++--------------+-----------+---------------------+
+| Argument     | Direction | Datatype            |
++--------------+-----------+---------------------+
+| is_write     | in        | bool                |
+| reset_stats  | in        | bool                |
+| address      | in        | unsigned int        |
+| write_data   | in        | unsigned long long  |
+| read_data    | out       | unsigned long long& |
+| access_count | out       | unsigned int&       |
+| hit_count    | out       | unsigned int&       |
+| main_mem     | inout     | unsigned long long* |
++--------------+-----------+---------------------+
+
+* SW-to-HW Mapping
++--------------+---------------------+---------+----------+
+| Argument     | HW Interface        | HW Type | HW Usage |
++--------------+---------------------+---------+----------+
+| is_write     | is_write            | port    |          |
+| reset_stats  | reset_stats         | port    |          |
+| address      | address             | port    |          |
+| write_data   | write_data          | port    |          |
+| read_data    | read_data           | port    |          |
+| read_data    | read_data_ap_vld    | port    |          |
+| access_count | access_count        | port    |          |
+| access_count | access_count_ap_vld | port    |          |
+| hit_count    | hit_count           | port    |          |
+| hit_count    | hit_count_ap_vld    | port    |          |
+| main_mem     | main_mem_address0   | port    | offset   |
+| main_mem     | main_mem_ce0        | port    |          |
+| main_mem     | main_mem_we0        | port    |          |
+| main_mem     | main_mem_d0         | port    |          |
+| main_mem     | main_mem_q0         | port    |          |
++--------------+---------------------+---------+----------+
+
+
+================================================================
+== Bind Op Report
+================================================================
++---------------------------+-----+--------+---------------+-----------+--------------------------+---------+
+| Name                      | DSP | Pragma | Variable      | Op        | Impl                     | Latency |
++---------------------------+-----+--------+---------------+-----------+--------------------------+---------+
+| + cache_top               | 0   |        |               |           |                          |         |
+|   add_ln66_fu_805_p2      |     |        | add_ln66      | add       | fabric                   | 0       |
+|   icmp_ln76_fu_662_p2     |     |        | icmp_ln76     | setne     | auto                     | 0       |
+|   not_v_fu_688_p2         |     |        | not_v         | xor       | auto                     | 0       |
+|   hit_way_fu_693_p2       |     |        | hit_way       | or        | auto                     | 0       |
+|   select_ln80_fu_698_p3   |     |        | select_ln80   | select    | auto_sel                 | 0       |
+|   select_ln69_fu_706_p3   |     |        | select_ln69   | select    | auto_sel                 | 0       |
+|   icmp_ln76_1_fu_672_p2   |     |        | icmp_ln76_1   | seteq     | auto                     | 0       |
+|   select_ln76_fu_713_p3   |     |        | select_ln76   | select    | auto_sel                 | 0       |
+|   hit_way_1_fu_720_p3     |     |        | hit_way_1     | select    | auto_sel                 | 0       |
+|   empty_way_1_fu_734_p3   |     |        | empty_way_1   | select    | auto_sel                 | 0       |
+|   icmp_ln76_2_fu_682_p2   |     |        | icmp_ln76_2   | seteq     | auto                     | 0       |
+|   select_ln76_1_fu_745_p3 |     |        | select_ln76_1 | select    | auto_sel                 | 0       |
+|   hit_way_2_fu_752_p3     |     |        | hit_way_2     | select    | auto_sel                 | 0       |
+|   xor_ln80_fu_760_p2      |     |        | xor_ln80      | xor       | auto                     | 0       |
+|   icmp_ln80_fu_766_p2     |     |        | icmp_ln80     | seteq     | auto                     | 0       |
+|   and_ln80_fu_772_p2      |     |        | and_ln80      | and       | auto                     | 0       |
+|   empty_way_2_fu_778_p3   |     |        | empty_way_2   | select    | auto_sel                 | 0       |
+|   icmp_ln76_3_fu_790_p2   |     |        | icmp_ln76_3   | seteq     | auto                     | 0       |
+|   spec_select53_fu_817_p3 |     |        | spec_select53 | select    | auto_sel                 | 0       |
+|   hit_way_3_fu_823_p3     |     |        | hit_way_3     | select    | auto_sel                 | 0       |
+|   xor_ln80_1_fu_833_p2    |     |        | xor_ln80_1    | xor       | auto                     | 0       |
+|   icmp_ln80_1_fu_795_p2   |     |        | icmp_ln80_1   | seteq     | auto                     | 0       |
+|   and_ln80_1_fu_838_p2    |     |        | and_ln80_1    | and       | auto                     | 0       |
+|   empty_way_3_fu_843_p3   |     |        | empty_way_3   | select    | auto_sel                 | 0       |
+|   icmp_ln86_fu_855_p2     |     |        | icmp_ln86     | seteq     | auto                     | 0       |
+|   add_ln88_fu_934_p2      |     |        | add_ln88      | add       | fabric                   | 0       |
+|   sparsemux_9_2_64_1_1_U2 |     |        | tmp_1         | sparsemux | compactencoding_dontcare | 0       |
+|   icmp_ln102_fu_861_p2    |     |        | icmp_ln102    | seteq     | auto                     | 0       |
+|   xor_ln12_fu_889_p2      |     |        | xor_ln12      | xor       | auto                     | 0       |
+|   select_ln10_fu_895_p3   |     |        | select_ln10   | select    | auto_sel                 | 0       |
+|   sparsemux_9_2_1_1_1_U1  |     |        | tmp           | sparsemux | compactencoding_dontcare | 0       |
+|   sparsemux_9_2_1_1_1_U3  |     |        | tmp_2         | sparsemux | compactencoding_dontcare | 0       |
+|   sparsemux_9_2_10_1_1_U4 |     |        | tmp_3         | sparsemux | compactencoding_dontcare | 0       |
+|   sparsemux_9_2_64_1_1_U5 |     |        | tmp_4         | sparsemux | compactencoding_dontcare | 0       |
++---------------------------+-----+--------+---------------+-----------+--------------------------+---------+
+
+
+================================================================
+== Storage Report
+================================================================
++-----------------------------------------------------------------------------------+--------+------+------+------+--------+-------------------------------------------------------------------------------+------+---------+------------------+
+| Name                                                                              | Usage  | Type | BRAM | URAM | Pragma | Variable                                                                      | Impl | Latency | Bitwidth, Depth, |
+|                                                                                   |        |      |      |      |        |                                                                               |      |         | Banks            |
++-----------------------------------------------------------------------------------+--------+------+------+------+--------+-------------------------------------------------------------------------------+------+---------+------------------+
+| + cache_top                                                                       |        |      | 12   | 0    |        |                                                                               |      |         |                  |
+|   cache_top_bool_bool_unsigned_int_unsigned_long_long_unsigned_long_long_uns_3_U  | ram_1p |      |      |      |        | cache_top_bool_bool_unsigned_int_unsigned_long_long_unsigned_long_long_uns_3  | auto | 1       | 1, 64, 1         |
+|   cache_top_bool_bool_unsigned_int_unsigned_long_long_unsigned_long_long_uns_7_U  | ram_1p |      | 1    |      |        | cache_top_bool_bool_unsigned_int_unsigned_long_long_unsigned_long_long_uns_7  | auto | 1       | 20, 64, 1        |
+|   cache_top_bool_bool_unsigned_int_unsigned_long_long_unsigned_long_long_uns_2_U  | ram_1p |      |      |      |        | cache_top_bool_bool_unsigned_int_unsigned_long_long_unsigned_long_long_uns_2  | auto | 1       | 1, 64, 1         |
+|   cache_top_bool_bool_unsigned_int_unsigned_long_long_unsigned_long_long_uns_6_U  | ram_1p |      | 1    |      |        | cache_top_bool_bool_unsigned_int_unsigned_long_long_unsigned_long_long_uns_6  | auto | 1       | 20, 64, 1        |
+|   cache_top_bool_bool_unsigned_int_unsigned_long_long_unsigned_long_long_uns_1_U  | ram_1p |      |      |      |        | cache_top_bool_bool_unsigned_int_unsigned_long_long_unsigned_long_long_uns_1  | auto | 1       | 1, 64, 1         |
+|   cache_top_bool_bool_unsigned_int_unsigned_long_long_unsigned_long_long_uns_5_U  | ram_1p |      | 1    |      |        | cache_top_bool_bool_unsigned_int_unsigned_long_long_unsigned_long_long_uns_5  | auto | 1       | 20, 64, 1        |
+|   cache_top_bool_bool_unsigned_int_unsigned_long_long_unsigned_long_long_uns_U    | ram_1p |      |      |      |        | cache_top_bool_bool_unsigned_int_unsigned_long_long_unsigned_long_long_uns    | auto | 1       | 1, 64, 1         |
+|   cache_top_bool_bool_unsigned_int_unsigned_long_long_unsigned_long_long_uns_4_U  | ram_1p |      | 1    |      |        | cache_top_bool_bool_unsigned_int_unsigned_long_long_unsigned_long_long_uns_4  | auto | 1       | 20, 64, 1        |
+|   cache_top_bool_bool_unsigned_int_unsigned_long_long_unsigned_long_long_uns_15_U | ram_1p |      | 2    |      |        | cache_top_bool_bool_unsigned_int_unsigned_long_long_unsigned_long_long_uns_15 | auto | 1       | 64, 64, 1        |
+|   cache_top_bool_bool_unsigned_int_unsigned_long_long_unsigned_long_long_uns_11_U | ram_1p |      |      |      |        | cache_top_bool_bool_unsigned_int_unsigned_long_long_unsigned_long_long_uns_11 | auto | 1       | 1, 64, 1         |
+|   cache_top_bool_bool_unsigned_int_unsigned_long_long_unsigned_long_long_uns_14_U | ram_1p |      | 2    |      |        | cache_top_bool_bool_unsigned_int_unsigned_long_long_unsigned_long_long_uns_14 | auto | 1       | 64, 64, 1        |
+|   cache_top_bool_bool_unsigned_int_unsigned_long_long_unsigned_long_long_uns_10_U | ram_1p |      |      |      |        | cache_top_bool_bool_unsigned_int_unsigned_long_long_unsigned_long_long_uns_10 | auto | 1       | 1, 64, 1         |
+|   cache_top_bool_bool_unsigned_int_unsigned_long_long_unsigned_long_long_uns_13_U | ram_1p |      | 2    |      |        | cache_top_bool_bool_unsigned_int_unsigned_long_long_unsigned_long_long_uns_13 | auto | 1       | 64, 64, 1        |
+|   cache_top_bool_bool_unsigned_int_unsigned_long_long_unsigned_long_long_uns_9_U  | ram_1p |      |      |      |        | cache_top_bool_bool_unsigned_int_unsigned_long_long_unsigned_long_long_uns_9  | auto | 1       | 1, 64, 1         |
+|   cache_top_bool_bool_unsigned_int_unsigned_long_long_unsigned_long_long_uns_12_U | ram_1p |      | 2    |      |        | cache_top_bool_bool_unsigned_int_unsigned_long_long_unsigned_long_long_uns_12 | auto | 1       | 64, 64, 1        |
+|   cache_top_bool_bool_unsigned_int_unsigned_long_long_unsigned_long_long_uns_8_U  | ram_1p |      |      |      |        | cache_top_bool_bool_unsigned_int_unsigned_long_long_unsigned_long_long_uns_8  | auto | 1       | 1, 64, 1         |
++-----------------------------------------------------------------------------------+--------+------+------+------+--------+-------------------------------------------------------------------------------+------+---------+------------------+
+
+
+================================================================
+== Pragma Report
+================================================================
+* Valid Pragma Syntax
++-----------------+-------------------------------------+--------------------------------------+
+| Type            | Options                             | Location                             |
++-----------------+-------------------------------------+--------------------------------------+
+| INLINE          |                                     | in next_random_way (cache_hls.cpp:7) |
+| INTERFACE       | ap_ctrl_hs port=return              | in cache_top (cache_hls.cpp:27)      |
+| INTERFACE       | ap_none port=is_write               | in cache_top (cache_hls.cpp:28)      |
+| INTERFACE       | ap_none port=reset_stats            | in cache_top (cache_hls.cpp:29)      |
+| INTERFACE       | ap_none port=address                | in cache_top (cache_hls.cpp:30)      |
+| INTERFACE       | ap_none port=write_data             | in cache_top (cache_hls.cpp:31)      |
+| INTERFACE       | ap_vld port=read_data               | in cache_top (cache_hls.cpp:32)      |
+| INTERFACE       | ap_vld port=access_count            | in cache_top (cache_hls.cpp:33)      |
+| INTERFACE       | ap_vld port=hit_count               | in cache_top (cache_hls.cpp:34)      |
+| INTERFACE       | ap_memory port=main_mem             | in cache_top (cache_hls.cpp:35)      |
+| ARRAY_PARTITION | variable=cache_tag complete dim=2   | in cache_top (cache_hls.cpp:42)      |
+| ARRAY_PARTITION | variable=cache_data complete dim=2  | in cache_top (cache_hls.cpp:43)      |
+| ARRAY_PARTITION | variable=cache_valid complete dim=2 | in cache_top (cache_hls.cpp:44)      |
+| ARRAY_PARTITION | variable=cache_dirty complete dim=2 | in cache_top (cache_hls.cpp:45)      |
+| UNROLL          |                                     | in cache_top (cache_hls.cpp:74)      |
++-----------------+-------------------------------------+--------------------------------------+
+
+

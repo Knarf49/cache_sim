@@ -1,11 +1,13 @@
 #include <iostream>
 #include "MainMemory.h"
 #include "Cache.h"
-
-int main()
+#include "cli.h"
+int main(int argc, char **argv)
 {
     MainMemory ram;
     Cache cache(ram);
+    // test script
+    /*
 
     uint32_t address[6] = {0 << 12, 1 << 12, 2 << 12, 3 << 12, 4 << 12, 5 << 12}; // เลื่อนขึ้นให้ขั้นต่ำอยู่ bit ที่ 12 เพื่อให้ตำแหน่งตรง
     uint64_t vals[6] = {100, 200, 300, 400, 500, 600};
@@ -23,6 +25,7 @@ int main()
         // std::cout << ram.readFromMemory(address[i]);
         std::cout << "addr[" << i << "]: " << ram.readFromMemory(address[i]) << "\n";
     }
+    */
 
-    return 0;
+    return runCli(argc, argv, cache,ram);
 }

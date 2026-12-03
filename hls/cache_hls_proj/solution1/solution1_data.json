@@ -1,0 +1,571 @@
+{
+  "Top": "cache_top",
+  "RtlTop": "cache_top",
+  "RtlPrefix": "",
+  "RtlSubPrefix": "cache_top_",
+  "SourceLanguage": "cpp",
+  "HostMachineBits": "64",
+  "FunctionProtocol": "ap_ctrl_hs",
+  "ResetStyle": "control",
+  "Target": {
+    "Family": "spartan7",
+    "Device": "xc7s100",
+    "Package": "-fgga676",
+    "Speed": "-1",
+    "Triple": "fpga64-xilinx-none"
+  },
+  "Args": {
+    "is_write": {
+      "index": "0",
+      "direction": "in",
+      "srcType": "bool",
+      "srcSize": "1",
+      "hwRefs": [{
+          "type": "port",
+          "interface": "is_write",
+          "name": "is_write",
+          "usage": "data",
+          "direction": "in"
+        }]
+    },
+    "reset_stats": {
+      "index": "1",
+      "direction": "in",
+      "srcType": "bool",
+      "srcSize": "1",
+      "hwRefs": [{
+          "type": "port",
+          "interface": "reset_stats",
+          "name": "reset_stats",
+          "usage": "data",
+          "direction": "in"
+        }]
+    },
+    "address": {
+      "index": "2",
+      "direction": "in",
+      "srcType": "unsigned int",
+      "srcSize": "32",
+      "hwRefs": [{
+          "type": "port",
+          "interface": "address",
+          "name": "address",
+          "usage": "data",
+          "direction": "in"
+        }]
+    },
+    "write_data": {
+      "index": "3",
+      "direction": "in",
+      "srcType": "unsigned long long",
+      "srcSize": "64",
+      "hwRefs": [{
+          "type": "port",
+          "interface": "write_data",
+          "name": "write_data",
+          "usage": "data",
+          "direction": "in"
+        }]
+    },
+    "read_data": {
+      "index": "4",
+      "direction": "out",
+      "srcType": "unsigned long long&",
+      "srcSize": "64",
+      "hwRefs": [
+        {
+          "type": "port",
+          "interface": "read_data",
+          "name": "read_data",
+          "usage": "data",
+          "direction": "out"
+        },
+        {
+          "type": "port",
+          "interface": "read_data_ap_vld",
+          "name": "read_data_ap_vld",
+          "usage": "control",
+          "direction": "out"
+        }
+      ]
+    },
+    "access_count": {
+      "index": "5",
+      "direction": "out",
+      "srcType": "unsigned int&",
+      "srcSize": "32",
+      "hwRefs": [
+        {
+          "type": "port",
+          "interface": "access_count",
+          "name": "access_count",
+          "usage": "data",
+          "direction": "out"
+        },
+        {
+          "type": "port",
+          "interface": "access_count_ap_vld",
+          "name": "access_count_ap_vld",
+          "usage": "control",
+          "direction": "out"
+        }
+      ]
+    },
+    "hit_count": {
+      "index": "6",
+      "direction": "out",
+      "srcType": "unsigned int&",
+      "srcSize": "32",
+      "hwRefs": [
+        {
+          "type": "port",
+          "interface": "hit_count",
+          "name": "hit_count",
+          "usage": "data",
+          "direction": "out"
+        },
+        {
+          "type": "port",
+          "interface": "hit_count_ap_vld",
+          "name": "hit_count_ap_vld",
+          "usage": "control",
+          "direction": "out"
+        }
+      ]
+    },
+    "main_mem": {
+      "index": "7",
+      "direction": "inout",
+      "srcType": "unsigned long long*",
+      "srcSize": "64",
+      "hwRefs": [
+        {
+          "type": "port",
+          "interface": "main_mem_address0",
+          "name": "main_mem_address0",
+          "usage": "address",
+          "direction": "out"
+        },
+        {
+          "type": "port",
+          "interface": "main_mem_ce0",
+          "name": "main_mem_ce0",
+          "usage": "control",
+          "direction": "out"
+        },
+        {
+          "type": "port",
+          "interface": "main_mem_we0",
+          "name": "main_mem_we0",
+          "usage": "control",
+          "direction": "out"
+        },
+        {
+          "type": "port",
+          "interface": "main_mem_d0",
+          "name": "main_mem_d0",
+          "usage": "data",
+          "direction": "out"
+        },
+        {
+          "type": "port",
+          "interface": "main_mem_q0",
+          "name": "main_mem_q0",
+          "usage": "data",
+          "direction": "in"
+        }
+      ]
+    }
+  },
+  "HlsSolution": {
+    "FlowTarget": "vivado",
+    "ProfileOption": "0",
+    "ProfileType": "none",
+    "KernelName": "cache_top"
+  },
+  "ClockInfo": {
+    "ClockName": "ap_clk",
+    "ClockPeriod": "10",
+    "Uncertainty": "2.7",
+    "IsCombinational": "0",
+    "II": "2 ~ 8",
+    "Latency": "1"
+  },
+  "Xdc": {"OocClocks": ["create_clock -name ap_clk -period 10.000 [get_ports ap_clk]"]},
+  "Ipx": {
+    "Vendor": "xilinx.com",
+    "Library": "hls",
+    "Name": "cache_top",
+    "Version": "1.0",
+    "DisplayName": "Cache_top",
+    "Revision": "2114900773",
+    "Description": "An IP generated by Vitis HLS",
+    "Taxonomy": "\/VITIS_HLS_IP",
+    "AutoFamilySupport": "",
+    "ZipFile": "xilinx_com_hls_cache_top_1_0.zip"
+  },
+  "Files": {
+    "CSource": ["..\/..\/cache_hls.cpp"],
+    "TestBench": ["..\/..\/cache_hls_tb.cpp"],
+    "Vhdl": [
+      "impl\/vhdl\/cache_top_cache_top_bool_bool_unsigned_int_unsigned_long_long_unsigned_long_long_uns_3_bkb.vhd",
+      "impl\/vhdl\/cache_top_cache_top_bool_bool_unsigned_int_unsigned_long_long_unsigned_long_long_uns_7_cud.vhd",
+      "impl\/vhdl\/cache_top_cache_top_bool_bool_unsigned_int_unsigned_long_long_unsigned_long_long_uns_15jbC.vhd",
+      "impl\/vhdl\/cache_top_sparsemux_9_2_1_1_1.vhd",
+      "impl\/vhdl\/cache_top_sparsemux_9_2_10_1_1.vhd",
+      "impl\/vhdl\/cache_top_sparsemux_9_2_64_1_1.vhd",
+      "impl\/vhdl\/cache_top.vhd"
+    ],
+    "Verilog": [
+      "impl\/verilog\/cache_top_cache_top_bool_bool_unsigned_int_unsigned_long_long_unsigned_long_long_uns_3_bkb.dat",
+      "impl\/verilog\/cache_top_cache_top_bool_bool_unsigned_int_unsigned_long_long_unsigned_long_long_uns_3_bkb.v",
+      "impl\/verilog\/cache_top_cache_top_bool_bool_unsigned_int_unsigned_long_long_unsigned_long_long_uns_7_cud.dat",
+      "impl\/verilog\/cache_top_cache_top_bool_bool_unsigned_int_unsigned_long_long_unsigned_long_long_uns_7_cud.v",
+      "impl\/verilog\/cache_top_cache_top_bool_bool_unsigned_int_unsigned_long_long_unsigned_long_long_uns_15jbC.dat",
+      "impl\/verilog\/cache_top_cache_top_bool_bool_unsigned_int_unsigned_long_long_unsigned_long_long_uns_15jbC.v",
+      "impl\/verilog\/cache_top_sparsemux_9_2_1_1_1.v",
+      "impl\/verilog\/cache_top_sparsemux_9_2_10_1_1.v",
+      "impl\/verilog\/cache_top_sparsemux_9_2_64_1_1.v",
+      "impl\/verilog\/cache_top.v"
+    ],
+    "IpMisc": ["impl\/misc\/logo.png"],
+    "CsynthXml": "syn\/report\/csynth.xml",
+    "DebugDir": ".debug",
+    "KernelXml": ".autopilot\/db\/kernel.internal.xml",
+    "Xo": "",
+    "XoHlsDir": "",
+    "ProtoInst": [".debug\/cache_top.protoinst"]
+  },
+  "SubcoreInfo": {
+    "HasXpmMemory": false,
+    "HasClockedDsp": false,
+    "Ip": [
+      
+    ]
+  },
+  "Interfaces": {
+    "ap_clk": {
+      "type": "clock",
+      "busTypeName": "clock",
+      "mode": "slave",
+      "busParams": {"ASSOCIATED_RESET": "ap_rst"},
+      "portMap": {"ap_clk": "CLK"},
+      "ports": ["ap_clk"]
+    },
+    "ap_rst": {
+      "type": "reset",
+      "busTypeName": "reset",
+      "mode": "slave",
+      "busParams": {"POLARITY": "ACTIVE_HIGH"},
+      "portMap": {"ap_rst": "RST"},
+      "ports": ["ap_rst"]
+    },
+    "ap_ctrl": {
+      "type": "ap_ctrl",
+      "busTypeName": "acc_handshake",
+      "mode": "slave",
+      "portMap": {
+        "ap_start": "start",
+        "ap_done": "done",
+        "ap_idle": "idle",
+        "ap_ready": "ready"
+      },
+      "ports": [
+        "ap_done",
+        "ap_idle",
+        "ap_ready",
+        "ap_start"
+      ]
+    },
+    "is_write": {
+      "type": "data",
+      "busTypeName": "data",
+      "protocol": "ap_none",
+      "mode": "slave",
+      "dataWidth": "1",
+      "portMap": {"is_write": "DATA"},
+      "ports": ["is_write"],
+      "constraints": [{
+          "constraint_type": "pragma interface",
+          "mode": "ap_none",
+          "register_option": "0",
+          "argName": "is_write"
+        }]
+    },
+    "reset_stats": {
+      "type": "data",
+      "busTypeName": "data",
+      "protocol": "ap_none",
+      "mode": "slave",
+      "dataWidth": "1",
+      "portMap": {"reset_stats": "DATA"},
+      "ports": ["reset_stats"],
+      "constraints": [{
+          "constraint_type": "pragma interface",
+          "mode": "ap_none",
+          "register_option": "0",
+          "argName": "reset_stats"
+        }]
+    },
+    "address": {
+      "type": "data",
+      "busTypeName": "data",
+      "protocol": "ap_none",
+      "mode": "slave",
+      "dataWidth": "32",
+      "portMap": {"address": "DATA"},
+      "ports": ["address"],
+      "constraints": [{
+          "constraint_type": "pragma interface",
+          "mode": "ap_none",
+          "register_option": "0",
+          "argName": "address"
+        }]
+    },
+    "write_data": {
+      "type": "data",
+      "busTypeName": "data",
+      "protocol": "ap_none",
+      "mode": "slave",
+      "dataWidth": "64",
+      "portMap": {"write_data": "DATA"},
+      "ports": ["write_data"],
+      "constraints": [{
+          "constraint_type": "pragma interface",
+          "mode": "ap_none",
+          "register_option": "0",
+          "argName": "write_data"
+        }]
+    },
+    "read_data": {
+      "type": "data",
+      "busTypeName": "data",
+      "protocol": "ap_vld",
+      "mode": "master",
+      "dataWidth": "64",
+      "portMap": {"read_data": "DATA"},
+      "ports": ["read_data"],
+      "constraints": [{
+          "constraint_type": "pragma interface",
+          "mode": "ap_vld",
+          "register_option": "0",
+          "argName": "read_data"
+        }]
+    },
+    "access_count": {
+      "type": "data",
+      "busTypeName": "data",
+      "protocol": "ap_vld",
+      "mode": "master",
+      "dataWidth": "32",
+      "portMap": {"access_count": "DATA"},
+      "ports": ["access_count"],
+      "constraints": [{
+          "constraint_type": "pragma interface",
+          "mode": "ap_vld",
+          "register_option": "0",
+          "argName": "access_count"
+        }]
+    },
+    "hit_count": {
+      "type": "data",
+      "busTypeName": "data",
+      "protocol": "ap_vld",
+      "mode": "master",
+      "dataWidth": "32",
+      "portMap": {"hit_count": "DATA"},
+      "ports": ["hit_count"],
+      "constraints": [{
+          "constraint_type": "pragma interface",
+          "mode": "ap_vld",
+          "register_option": "0",
+          "argName": "hit_count"
+        }]
+    },
+    "main_mem_address0": {
+      "type": "data",
+      "busTypeName": "data",
+      "protocol": "ap_memory",
+      "mode": "master",
+      "dataWidth": "16",
+      "portMap": {"main_mem_address0": "DATA"},
+      "ports": ["main_mem_address0"],
+      "constraints": [{
+          "constraint_type": "pragma interface",
+          "mode": "ap_memory",
+          "register_option": "0",
+          "argName": "main_mem"
+        }]
+    },
+    "main_mem_d0": {
+      "type": "data",
+      "busTypeName": "data",
+      "protocol": "ap_memory",
+      "mode": "master",
+      "dataWidth": "64",
+      "portMap": {"main_mem_d0": "DATA"},
+      "ports": ["main_mem_d0"],
+      "constraints": [{
+          "constraint_type": "pragma interface",
+          "mode": "ap_memory",
+          "register_option": "0",
+          "argName": "main_mem"
+        }]
+    },
+    "main_mem_q0": {
+      "type": "data",
+      "busTypeName": "data",
+      "protocol": "ap_memory",
+      "mode": "slave",
+      "dataWidth": "64",
+      "portMap": {"main_mem_q0": "DATA"},
+      "ports": ["main_mem_q0"],
+      "constraints": [{
+          "constraint_type": "pragma interface",
+          "mode": "ap_memory",
+          "register_option": "0",
+          "argName": "main_mem"
+        }]
+    }
+  },
+  "RtlPorts": {
+    "ap_clk": {
+      "dir": "in",
+      "width": "1"
+    },
+    "ap_rst": {
+      "dir": "in",
+      "width": "1"
+    },
+    "ap_start": {
+      "dir": "in",
+      "width": "1"
+    },
+    "ap_done": {
+      "dir": "out",
+      "width": "1"
+    },
+    "ap_idle": {
+      "dir": "out",
+      "width": "1"
+    },
+    "ap_ready": {
+      "dir": "out",
+      "width": "1"
+    },
+    "is_write": {
+      "dir": "in",
+      "width": "1"
+    },
+    "reset_stats": {
+      "dir": "in",
+      "width": "1"
+    },
+    "address": {
+      "dir": "in",
+      "width": "32"
+    },
+    "write_data": {
+      "dir": "in",
+      "width": "64"
+    },
+    "read_data": {
+      "dir": "out",
+      "width": "64"
+    },
+    "read_data_ap_vld": {
+      "dir": "out",
+      "width": "1"
+    },
+    "access_count": {
+      "dir": "out",
+      "width": "32"
+    },
+    "access_count_ap_vld": {
+      "dir": "out",
+      "width": "1"
+    },
+    "hit_count": {
+      "dir": "out",
+      "width": "32"
+    },
+    "hit_count_ap_vld": {
+      "dir": "out",
+      "width": "1"
+    },
+    "main_mem_address0": {
+      "dir": "out",
+      "width": "16"
+    },
+    "main_mem_ce0": {
+      "dir": "out",
+      "width": "1"
+    },
+    "main_mem_we0": {
+      "dir": "out",
+      "width": "1"
+    },
+    "main_mem_d0": {
+      "dir": "out",
+      "width": "64"
+    },
+    "main_mem_q0": {
+      "dir": "in",
+      "width": "64"
+    }
+  },
+  "ModuleInfo": {
+    "Hierarchy": {
+      "ModuleName": "cache_top",
+      "BindInstances": "add_ln66_fu_805_p2 icmp_ln76_fu_662_p2 not_v_fu_688_p2 hit_way_fu_693_p2 select_ln80_fu_698_p3 select_ln69_fu_706_p3 icmp_ln76_1_fu_672_p2 select_ln76_fu_713_p3 hit_way_1_fu_720_p3 empty_way_1_fu_734_p3 icmp_ln76_2_fu_682_p2 select_ln76_1_fu_745_p3 hit_way_2_fu_752_p3 xor_ln80_fu_760_p2 icmp_ln80_fu_766_p2 and_ln80_fu_772_p2 empty_way_2_fu_778_p3 icmp_ln76_3_fu_790_p2 spec_select53_fu_817_p3 hit_way_3_fu_823_p3 xor_ln80_1_fu_833_p2 icmp_ln80_1_fu_795_p2 and_ln80_1_fu_838_p2 empty_way_3_fu_843_p3 icmp_ln86_fu_855_p2 add_ln88_fu_934_p2 sparsemux_9_2_64_1_1_U2 icmp_ln102_fu_861_p2 xor_ln12_fu_889_p2 select_ln10_fu_895_p3 sparsemux_9_2_1_1_1_U1 sparsemux_9_2_1_1_1_U3 sparsemux_9_2_10_1_1_U4 sparsemux_9_2_64_1_1_U5 cache_top_bool_bool_unsigned_int_unsigned_long_long_unsigned_long_long_uns_3_U cache_top_bool_bool_unsigned_int_unsigned_long_long_unsigned_long_long_uns_7_U cache_top_bool_bool_unsigned_int_unsigned_long_long_unsigned_long_long_uns_2_U cache_top_bool_bool_unsigned_int_unsigned_long_long_unsigned_long_long_uns_6_U cache_top_bool_bool_unsigned_int_unsigned_long_long_unsigned_long_long_uns_1_U cache_top_bool_bool_unsigned_int_unsigned_long_long_unsigned_long_long_uns_5_U cache_top_bool_bool_unsigned_int_unsigned_long_long_unsigned_long_long_uns_U cache_top_bool_bool_unsigned_int_unsigned_long_long_unsigned_long_long_uns_4_U cache_top_bool_bool_unsigned_int_unsigned_long_long_unsigned_long_long_uns_15_U cache_top_bool_bool_unsigned_int_unsigned_long_long_unsigned_long_long_uns_11_U cache_top_bool_bool_unsigned_int_unsigned_long_long_unsigned_long_long_uns_14_U cache_top_bool_bool_unsigned_int_unsigned_long_long_unsigned_long_long_uns_10_U cache_top_bool_bool_unsigned_int_unsigned_long_long_unsigned_long_long_uns_13_U cache_top_bool_bool_unsigned_int_unsigned_long_long_unsigned_long_long_uns_9_U cache_top_bool_bool_unsigned_int_unsigned_long_long_unsigned_long_long_uns_12_U cache_top_bool_bool_unsigned_int_unsigned_long_long_unsigned_long_long_uns_8_U"
+    },
+    "Info": {"cache_top": {
+        "FunctionProtocol": "ap_ctrl_hs",
+        "isTaskLevelControl": "0",
+        "isPipelined": "0",
+        "isCombinational": "0",
+        "isOneStateSeq": "0"
+      }},
+    "Metrics": {"cache_top": {
+        "Latency": {
+          "LatencyBest": "1",
+          "LatencyAvg": "5",
+          "LatencyWorst": "7",
+          "PipelineIIMin": "2",
+          "PipelineIIMax": "8",
+          "PipelineII": "2 ~ 8",
+          "PipelineDepth": "",
+          "PipelineType": "no"
+        },
+        "Timing": {
+          "Target": "10.00",
+          "Uncertainty": "2.70",
+          "Estimate": "7.219"
+        },
+        "Area": {
+          "BRAM_18K": "12",
+          "AVAIL_BRAM": "240",
+          "UTIL_BRAM": "5",
+          "FF": "652",
+          "AVAIL_FF": "128000",
+          "UTIL_FF": "~0",
+          "LUT": "1066",
+          "AVAIL_LUT": "64000",
+          "UTIL_LUT": "1",
+          "URAM": "0",
+          "AVAIL_URAM": "0",
+          "UTIL_URAM": "0",
+          "DSP": "0",
+          "AVAIL_DSP": "160",
+          "UTIL_DSP": "0"
+        }
+      }}
+  },
+  "GenerateBdFiles": "0",
+  "GenData": {
+    "DataVersion": "0.2",
+    "Time": "2026-12-03 12:13:59 +0700",
+    "ToolName": "vitis_hls",
+    "ToolVersion": "2025.2"
+  }
+}

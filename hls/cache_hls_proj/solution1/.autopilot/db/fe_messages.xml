@@ -1,0 +1,68 @@
+<xilinx:hls_fe_msgs>
+    <msg msg_groups="PRAGMA_VERBOSE_DUMP" msg_id="207-6999" msg_severity="WARNING" msg_loc="cache_hls.cpp:7:1" msg_body="HLS pragma dump">
+        <args ARG_PragmaContext="hls" ARG_PragmaFunction="next_random_way" ARG_PragmaIsValid="1" ARG_PragmaType="inline" ClangWarningOption="dump-hls-pragmas"/>
+    </msg>
+    <msg msg_groups="PRAGMA_VERBOSE_DUMP" msg_id="207-6999" msg_severity="WARNING" msg_loc="C:/cache_sim/hls/run_hls.tcl:9:1" msg_body="HLS pragma dump">
+        <args ARG_PragmaContext="directive" ARG_PragmaFunction="cache_top" ARG_PragmaIsValid="1" ARG_PragmaOptions="name=cache_top" ARG_PragmaType="top" ClangWarningOption="dump-hls-pragmas"/>
+    </msg>
+    <msg msg_groups="PRAGMA_VERBOSE_DUMP" msg_id="207-6999" msg_severity="WARNING" msg_loc="cache_hls.cpp:27:1" msg_body="HLS pragma dump">
+        <args ARG_PragmaContext="hls" ARG_PragmaFunction="cache_top" ARG_PragmaIsValid="1" ARG_PragmaOptions="ap_ctrl_hs port=return" ARG_PragmaType="interface" ClangWarningOption="dump-hls-pragmas"/>
+    </msg>
+    <msg msg_groups="PRAGMA_VERBOSE_DUMP" msg_id="207-6999" msg_severity="WARNING" msg_loc="cache_hls.cpp:28:1" msg_body="HLS pragma dump">
+        <args ARG_PragmaContext="hls" ARG_PragmaFunction="cache_top" ARG_PragmaIsValid="1" ARG_PragmaOptions="ap_none port=is_write" ARG_PragmaType="interface" ClangWarningOption="dump-hls-pragmas"/>
+    </msg>
+    <msg msg_groups="PRAGMA_VERBOSE_DUMP" msg_id="207-6999" msg_severity="WARNING" msg_loc="cache_hls.cpp:29:1" msg_body="HLS pragma dump">
+        <args ARG_PragmaContext="hls" ARG_PragmaFunction="cache_top" ARG_PragmaIsValid="1" ARG_PragmaOptions="ap_none port=reset_stats" ARG_PragmaType="interface" ClangWarningOption="dump-hls-pragmas"/>
+    </msg>
+    <msg msg_groups="PRAGMA_VERBOSE_DUMP" msg_id="207-6999" msg_severity="WARNING" msg_loc="cache_hls.cpp:30:1" msg_body="HLS pragma dump">
+        <args ARG_PragmaContext="hls" ARG_PragmaFunction="cache_top" ARG_PragmaIsValid="1" ARG_PragmaOptions="ap_none port=address" ARG_PragmaType="interface" ClangWarningOption="dump-hls-pragmas"/>
+    </msg>
+    <msg msg_groups="PRAGMA_VERBOSE_DUMP" msg_id="207-6999" msg_severity="WARNING" msg_loc="cache_hls.cpp:31:1" msg_body="HLS pragma dump">
+        <args ARG_PragmaContext="hls" ARG_PragmaFunction="cache_top" ARG_PragmaIsValid="1" ARG_PragmaOptions="ap_none port=write_data" ARG_PragmaType="interface" ClangWarningOption="dump-hls-pragmas"/>
+    </msg>
+    <msg msg_groups="PRAGMA_VERBOSE_DUMP" msg_id="207-6999" msg_severity="WARNING" msg_loc="cache_hls.cpp:32:1" msg_body="HLS pragma dump">
+        <args ARG_PragmaContext="hls" ARG_PragmaFunction="cache_top" ARG_PragmaIsValid="1" ARG_PragmaOptions="ap_vld port=read_data" ARG_PragmaType="interface" ClangWarningOption="dump-hls-pragmas"/>
+    </msg>
+    <msg msg_groups="PRAGMA_VERBOSE_DUMP" msg_id="207-6999" msg_severity="WARNING" msg_loc="cache_hls.cpp:33:1" msg_body="HLS pragma dump">
+        <args ARG_PragmaContext="hls" ARG_PragmaFunction="cache_top" ARG_PragmaIsValid="1" ARG_PragmaOptions="ap_vld port=access_count" ARG_PragmaType="interface" ClangWarningOption="dump-hls-pragmas"/>
+    </msg>
+    <msg msg_groups="PRAGMA_VERBOSE_DUMP" msg_id="207-6999" msg_severity="WARNING" msg_loc="cache_hls.cpp:34:1" msg_body="HLS pragma dump">
+        <args ARG_PragmaContext="hls" ARG_PragmaFunction="cache_top" ARG_PragmaIsValid="1" ARG_PragmaOptions="ap_vld port=hit_count" ARG_PragmaType="interface" ClangWarningOption="dump-hls-pragmas"/>
+    </msg>
+    <msg msg_groups="PRAGMA_VERBOSE_DUMP" msg_id="207-6999" msg_severity="WARNING" msg_loc="cache_hls.cpp:35:1" msg_body="HLS pragma dump">
+        <args ARG_PragmaContext="hls" ARG_PragmaFunction="cache_top" ARG_PragmaIsValid="1" ARG_PragmaOptions="ap_memory port=main_mem" ARG_PragmaType="interface" ClangWarningOption="dump-hls-pragmas"/>
+    </msg>
+    <msg msg_groups="PRAGMA_VERBOSE_DUMP" msg_id="207-6999" msg_severity="WARNING" msg_loc="cache_hls.cpp:42:1" msg_body="HLS pragma dump">
+        <args ARG_PragmaContext="hls" ARG_PragmaFunction="cache_top" ARG_PragmaIsValid="1" ARG_PragmaOptions="variable=cache_tag complete dim=2" ARG_PragmaType="array_partition" ClangWarningOption="dump-hls-pragmas"/>
+    </msg>
+    <msg msg_groups="PRAGMA_VERBOSE_DUMP" msg_id="207-6999" msg_severity="WARNING" msg_loc="cache_hls.cpp:43:1" msg_body="HLS pragma dump">
+        <args ARG_PragmaContext="hls" ARG_PragmaFunction="cache_top" ARG_PragmaIsValid="1" ARG_PragmaOptions="variable=cache_data complete dim=2" ARG_PragmaType="array_partition" ClangWarningOption="dump-hls-pragmas"/>
+    </msg>
+    <msg msg_groups="PRAGMA_VERBOSE_DUMP" msg_id="207-6999" msg_severity="WARNING" msg_loc="cache_hls.cpp:44:1" msg_body="HLS pragma dump">
+        <args ARG_PragmaContext="hls" ARG_PragmaFunction="cache_top" ARG_PragmaIsValid="1" ARG_PragmaOptions="variable=cache_valid complete dim=2" ARG_PragmaType="array_partition" ClangWarningOption="dump-hls-pragmas"/>
+    </msg>
+    <msg msg_groups="PRAGMA_VERBOSE_DUMP" msg_id="207-6999" msg_severity="WARNING" msg_loc="cache_hls.cpp:45:1" msg_body="HLS pragma dump">
+        <args ARG_PragmaContext="hls" ARG_PragmaFunction="cache_top" ARG_PragmaIsValid="1" ARG_PragmaOptions="variable=cache_dirty complete dim=2" ARG_PragmaType="array_partition" ClangWarningOption="dump-hls-pragmas"/>
+    </msg>
+    <msg msg_groups="PRAGMA_VERBOSE_DUMP" msg_id="207-6999" msg_severity="WARNING" msg_loc="cache_hls.cpp:74:1" msg_body="HLS pragma dump">
+        <args ARG_PragmaContext="hls" ARG_PragmaFunction="cache_top" ARG_PragmaIsValid="1" ARG_PragmaType="unroll" ClangWarningOption="dump-hls-pragmas"/>
+    </msg>
+    <msg msg_groups="CODE_UNSUPPORTED" msg_id="214-131" msg_severity="INFO" msg_loc="cache_hls.cpp:104:55" msg_body="Inlining function 'next_random_way(unsigned int&amp;)' into 'cache_top(bool, bool, unsigned int, unsigned long long, unsigned long long&amp;, unsigned int&amp;, unsigned int&amp;, unsigned long long*)'">
+        <args Callee="next_random_way(unsigned int&amp;)" Callee-DebugLoc="File cache_hls.cpp Line 6 Column 0" Caller="cache_top(bool, bool, unsigned int, unsigned long long, unsigned long long&amp;, unsigned int&amp;, unsigned int&amp;, unsigned long long*)" Caller-DebugLoc="File cache_hls.cpp Line 26 Column 0"/>
+    </msg>
+    <msg msg_groups="PRAGMA_UNROLL" msg_id="214-186" msg_severity="INFO" msg_loc="cache_hls.cpp:26:0" msg_body="Unrolling loop 'WAY_SCAN' (cache_hls.cpp:72:5) in function 'cache_top' completely with a factor of 4">
+        <args Factor="4" LoopLoc="cache_hls.cpp:72:5" LoopName="WAY_SCAN"/>
+    </msg>
+    <msg msg_groups="PRAGMA_MISC" msg_id="214-248" msg_severity="INFO" msg_loc="cache_hls.cpp:41:0" msg_body="Applying array_partition to '_ZZ9cache_topbbjyRyRjS0_PyE11cache_dirty': Complete partitioning on dimension 2.">
+        <args Dim="2" Mode="Complete" UOName="_ZZ9cache_topbbjyRyRjS0_PyE11cache_dirty"/>
+    </msg>
+    <msg msg_groups="PRAGMA_MISC" msg_id="214-248" msg_severity="INFO" msg_loc="cache_hls.cpp:40:0" msg_body="Applying array_partition to '_ZZ9cache_topbbjyRyRjS0_PyE11cache_valid': Complete partitioning on dimension 2.">
+        <args Dim="2" Mode="Complete" UOName="_ZZ9cache_topbbjyRyRjS0_PyE11cache_valid"/>
+    </msg>
+    <msg msg_groups="PRAGMA_MISC" msg_id="214-248" msg_severity="INFO" msg_loc="cache_hls.cpp:39:0" msg_body="Applying array_partition to '_ZZ9cache_topbbjyRyRjS0_PyE10cache_data': Complete partitioning on dimension 2.">
+        <args Dim="2" Mode="Complete" UOName="_ZZ9cache_topbbjyRyRjS0_PyE10cache_data"/>
+    </msg>
+    <msg msg_groups="PRAGMA_MISC" msg_id="214-248" msg_severity="INFO" msg_loc="cache_hls.cpp:38:0" msg_body="Applying array_partition to '_ZZ9cache_topbbjyRyRjS0_PyE9cache_tag': Complete partitioning on dimension 2.">
+        <args Dim="2" Mode="Complete" UOName="_ZZ9cache_topbbjyRyRjS0_PyE9cache_tag"/>
+    </msg>
+</xilinx:hls_fe_msgs>

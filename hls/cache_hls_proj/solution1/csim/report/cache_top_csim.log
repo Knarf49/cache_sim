@@ -1,0 +1,7 @@
+INFO: [SIM 2] *************** CSIM start ***************
+   Compiling ../../../../cache_hls_tb.cpp in debug mode
+   Compiling ../../../../cache_hls.cpp in debug mode
+   Generating csim.exe
+ALL CACHE HLS TESTS PASSED (written_back_count=3)
+INFO: [SIM 1] CSim done with 0 errors.
+INFO: [SIM 3] *************** CSIM finish ***************
